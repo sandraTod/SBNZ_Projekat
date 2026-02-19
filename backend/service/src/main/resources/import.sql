@@ -10,7 +10,9 @@ insert into wine(id, name, year, wine_color, wine_sugar ) value (4,"Suvignon bla
 insert into wine(id, name, year, wine_color, wine_sugar ) value (5,"Cabernet","2019","CRVENO","SUVO")
 insert into wine(id, name, year, wine_color, wine_sugar ) value (6,"Zinfandel","2016","CRVENO","SLATKO")
 insert into wine(id, name, year, wine_color, wine_sugar ) value (7,"Riesling","2021","BELO","SLATKO")
-
+insert into wine(id, name, year, wine_color, wine_sugar ) value (8,"Syrah","2021","CRVENO","SUVO")
+insert into wine(id, name, year, wine_color, wine_sugar ) value (9,"Prosecco","2021","BELO","SUVO")
+insert into wine(id, name, year, wine_color, wine_sugar ) value (10,"Muscat","2018","BELO","SLATKO")
 --MESO
 insert into meat(id,name,national_cuisine) values(1,"Piletina","ITALIJANSKA")
 insert into meat(id,name,national_cuisine) values(2,"Skoljke","ITALIJANSKA")
@@ -52,6 +54,10 @@ insert into wine_meat(wine_id,meat_id) values(5,17)
 insert into wine_meat(wine_id,meat_id) values(6,8)
 insert into wine_meat(wine_id,meat_id) values(6,11)
 insert into wine_meat(wine_id,meat_id) values(6,12)
+insert into wine_meat(wine_id,meat_id) values(8,17)
+insert into wine_meat(wine_id,meat_id) values(8,14)
+insert into wine_meat(wine_id,meat_id) values(8,13)
+insert into wine_meat(wine_id,meat_id) values(9,13)
 
 
 --SOSEVI
@@ -94,6 +100,7 @@ insert into wine_sauce(wine_id,sauce_id) values(5,2)
 insert into wine_sauce(wine_id,sauce_id) values(6,8)
 insert into wine_sauce(wine_id,sauce_id) values(6,9)
 insert into wine_sauce(wine_id,sauce_id) values(6,12)
+
 
 
 --ZACINI
@@ -168,7 +175,7 @@ insert into recipe_spice(recipe_id, spice_id) values(1,15)
 
 insert into recipe(id, meat_id, sauce_id, description, name) values(2,4,5,"Teletina ispod saca sa prstom i sirom", "Socna teletina")
 
-insert into recipe(id, meat_id, sauce_id, description, name) values(3,6,NULL, "Jastog", "Morski plodovi")
+insert into recipe(id, meat_id, sauce_id, description, name) values(3,6,NULL, "Jastog na puteru sa pirincem", "Morski plodovi")
 
 insert into recipe(id, meat_id, sauce_id, description, name) values(4,12,9, "Specijalijalitet sa patkom", "Patka na kineski nacin")
 insert into recipe_spice(recipe_id, spice_id) values(4,11)
