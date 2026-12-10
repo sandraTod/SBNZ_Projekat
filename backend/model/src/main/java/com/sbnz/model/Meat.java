@@ -20,6 +20,9 @@ public class Meat {
 	
 	@Enumerated(EnumType.STRING)
 	private NationalCuisine nationalCuisine;
+
+	@Enumerated(EnumType.STRING)
+	private MeatIntensity intensity;
 	
 	
 	public Meat() {}
@@ -47,9 +50,12 @@ public class Meat {
 	public void setNationalCuisine(NationalCuisine nationalCuisine) {
 		this.nationalCuisine = nationalCuisine;
 	}
-	
-	
-	@Override
+
+    public MeatIntensity getIntensity() { return intensity; }
+
+    public void setIntensity(MeatIntensity intensity) { this.intensity = intensity; }
+
+    @Override
 	public boolean equals(Object o) {
 	    if (this == o) return true;
 	    if (!(o instanceof Meat)) return false;

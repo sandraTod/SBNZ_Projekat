@@ -3,16 +3,7 @@ package com.sbnz.model;
 import java.util.List;
 import java.util.Set;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Transient;
+import jakarta.persistence.*;
 
 @Entity
 public class Recipe {
@@ -41,6 +32,15 @@ public class Recipe {
 	
 	@Column(nullable = false)
 	private String description;
+
+	@Enumerated(EnumType.STRING)
+	private PreparationMethod preparationMethod;
+
+	@Enumerated(EnumType.STRING)
+	private SauceIntensity sauceIntensity;
+
+	@Transient
+	private DishIntensity dishIntensity;
 	
 	@Transient
 	private int score;
@@ -123,7 +123,28 @@ public class Recipe {
 		this.description = description;
 	}
 
-	public int getScore() {
+    public PreparationMethod getPreparationMethod() {return preparationMethod;
+    }
+
+    public void setPreparationMethod(PreparationMethod preparationMethod) {
+		this.preparationMethod = preparationMethod;
+    }
+
+    public SauceIntensity getSauceIntensity() { return sauceIntensity;
+    }
+
+    public void setSauceIntensity(SauceIntensity sauceIntensity) {
+        this.sauceIntensity = sauceIntensity;
+    }
+
+    public DishIntensity getDishIntensity() { return dishIntensity;
+    }
+
+    public void setDishIntensity(DishIntensity dishIntensity) {
+        this.dishIntensity = dishIntensity;
+    }
+
+    public int getScore() {
 		return score;
 	}
 

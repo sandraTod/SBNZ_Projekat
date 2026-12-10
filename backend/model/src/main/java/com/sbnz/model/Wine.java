@@ -63,8 +63,12 @@ public class Wine {
 			   joinColumns = @JoinColumn(name = "wine_id"),
 			   inverseJoinColumns = @JoinColumn(name = "spice_id"))
 	private Set<Spice> spiceList = new HashSet<>();
-	
-	public Wine() {}
+
+	@Enumerated(EnumType.STRING)
+	private WineBody wineBody;
+
+
+    public Wine() {}
 	
 	public boolean containsMeatWithName(String name) {
         for (Meat meat : meatList) {
@@ -169,6 +173,10 @@ public class Wine {
 	public void setSpiceList(Set<Spice> spiceList) {
 		this.spiceList = spiceList;
 	}
+
+	public WineBody getWineBody() { return wineBody;}
+
+	public void setWineBody(WineBody wineBody) { this.wineBody = wineBody; }
 	
 	public int getScore() {
 		return score;
