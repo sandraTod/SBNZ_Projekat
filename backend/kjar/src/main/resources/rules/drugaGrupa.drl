@@ -149,6 +149,7 @@ rule "Francuska kuhinja -> narucuje desert"
 		$w: Wine(name == "Riesling" )
 	then	
 		$w.addScore(100);
+		$w.setDessert(true);
 		System.out.println("Korisnik narucuje desert "+ $w.getName());
 end
 

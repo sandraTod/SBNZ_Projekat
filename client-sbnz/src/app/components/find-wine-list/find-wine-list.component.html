@@ -43,6 +43,7 @@
     <div *ngIf="wineList">
       <div class = "wine-card-single" *ngIf="wineList[0]?.isDessert">
         <h4>🍰 Desert preporuka</h4>
+        <p>{{ wineList[0]?.name }}</p>
         <p>
           Ovo vino je idealno za desert i ne kombinuje se sa slanim jelima.
         </p>

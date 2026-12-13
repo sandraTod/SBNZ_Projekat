@@ -561,7 +561,7 @@ export class FindPerfectWineComponent implements OnInit {
         return {
           id: "Q3a_osvezavajuci_ukusi",
           text: "Da li vise volite osvezavajuce ukuse koji podsecaju na more? ",
-          options: ["Da"," Ne"]
+          options: ["Da","Ne"]
 
         }
 
