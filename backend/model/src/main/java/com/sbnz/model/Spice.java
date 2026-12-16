@@ -47,6 +47,19 @@ public class Spice {
 	public void setNationalCuisine(NationalCuisine nationalCuisine) {
 		this.nationalCuisine = nationalCuisine;
 	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) return true;
+		if (!(o instanceof Spice)) return false;
+		Spice spice = (Spice) o;
+		return getId() != null && getId().equals(spice.getId());
+	}
+
+	@Override
+	public int hashCode() {
+		return Spice.class.hashCode();
+	}
 	
 	
 	
