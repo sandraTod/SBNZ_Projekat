@@ -117,3 +117,72 @@ then
 
     }
 end
+
+
+rule "Visok intenzitet sosa"
+when
+    $recipe : Recipe(
+        dishIntensity == null,
+        baseDishIntensity != null,
+        sauceIntensity == SauceIntensity.HIGH
+    )
+then
+    modify($recipe) {
+        setDishIntensity(DishIntensity.HIGH)
+
+
+    }
+end
+
+rule "Bez sosa ili nizak intenzitet sosa"
+when
+    $recipe : Recipe(
+        dishIntensity == null,
+        baseDishIntensity != null,
+        sauceIntensity in (
+            SauceIntensity.NONE,
+            SauceIntensity.LOW
+
+        )
+    )
+then
+    modify($recipe) {
+        setDishIntensity($recipe.getBaseDishIntensity())
+
+
+    }
+end
+
+rule "Srednji intenzitet sosa i nizak ili srednji osnovni intenzitet"
+when
+    $recipe : Recipe(
+        sauceIntensity == SauceIntensity.MEDIUM,
+        dishIntensity == null,
+        baseDishIntensity in (
+            DishIntensity.LOW,
+            DishIntensity.MEDIUM
+
+        )
+    )
+then
+    modify($recipe) {
+        setDishIntensity(DishIntensity.MEDIUM)
+
+
+    }
+end
+
+rule "Srednji intenzitet sosa i visok osnovni intenzitet"
+when
+    $recipe : Recipe(
+        sauceIntensity == SauceIntensity.MEDIUM,
+        dishIntensity == null,
+        baseDishIntensity == DishIntensity.HIGH
+    )
+then
+    modify($recipe) {
+        setDishIntensity(DishIntensity.HIGH)
+
+
+    }
+end

@@ -114,6 +114,122 @@ class TrecaGrupaRulesTest {
         }
     }
 
+    @Test
+    void derivesAllTwelveSecondLevelCombinations() {
+        for (DishIntensity initial : DishIntensity.values()) {
+            for (SauceIntensity sauce : SauceIntensity.values()) {
+                KieSession session = base.newKieSession();
+                try {
+                    Recipe recipe = new Recipe();
+                    recipe.setBaseDishIntensity(initial);
+                    recipe.setSauceIntensity(sauce);
+                    session.insert(recipe);
+                    assertEquals(1, session.fireAllRules(), initial + " / " + sauce);
+                    assertEquals(expectedFinal(initial, sauce), recipe.getDishIntensity(), initial + " / " + sauce);
+                    assertEquals(0, session.fireAllRules());
+                } finally {
+                    session.dispose();
+                }
+            }
+        }
+    }
+
+    @Test
+    void derivesAllEightyFourCombinationsInOrder() {
+        for (MeatIntensity meat : MeatIntensity.values()) {
+            for (PreparationMethod method : PreparationMethod.values()) {
+                for (SauceIntensity sauce : SauceIntensity.values()) {
+                    KieSession session = base.newKieSession();
+                    try {
+                        Recipe recipe = recipe(meat, method);
+                        recipe.setSauceIntensity(sauce);
+                        session.addEventListener(new DefaultAgendaEventListener() {
+                            @Override
+                            public void afterMatchFired(AfterMatchFiredEvent event) {
+                                if (recipe.getDishIntensity() != null) {
+                                    assertNotNull(recipe.getBaseDishIntensity(), "Final intensity preceded base intensity");
+                                }
+                            }
+                        });
+                        session.insert(recipe);
+                        String label = meat + " / " + method + " / " + sauce;
+                        assertEquals(2, session.fireAllRules(), label);
+                        boolean strong = method == PreparationMethod.BAKED
+                                || method == PreparationMethod.GRILLED || method == PreparationMethod.FRIED;
+                        DishIntensity expectedBase = switch (meat) {
+                            case LOW -> strong ? DishIntensity.MEDIUM : DishIntensity.LOW;
+                            case MEDIUM -> strong ? DishIntensity.HIGH : DishIntensity.MEDIUM;
+                            case HIGH -> DishIntensity.HIGH;
+                        };
+                        assertEquals(expectedBase, recipe.getBaseDishIntensity(), label);
+                        assertEquals(expectedFinal(expectedBase, sauce), recipe.getDishIntensity(), label);
+                        assertEquals(0, session.fireAllRules(), label);
+                    } finally {
+                        session.dispose();
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    void incompleteSecondLevelInputsDoNotInferFinalIntensity() {
+        for (SauceIntensity sauce : SauceIntensity.values()) {
+            Recipe noBase = new Recipe();
+            noBase.setSauceIntensity(sauce);
+            KieSession session = base.newKieSession();
+            try {
+                session.insert(noBase);
+                assertEquals(0, session.fireAllRules());
+                assertNull(noBase.getDishIntensity());
+            } finally {
+                session.dispose();
+            }
+        }
+        for (DishIntensity initial : DishIntensity.values()) {
+            Recipe noSauceIntensity = new Recipe();
+            noSauceIntensity.setBaseDishIntensity(initial);
+            KieSession session = base.newKieSession();
+            try {
+                session.insert(noSauceIntensity);
+                assertEquals(0, session.fireAllRules());
+                assertNull(noSauceIntensity.getDishIntensity());
+            } finally {
+                session.dispose();
+            }
+        }
+    }
+
+    @Test
+    void bothInferenceLevelsAfterScoringDoNotRescore() {
+        Fixture f = new Fixture(null);
+        try {
+            f.session.insert(f.wine);
+            FactHandle handle = f.session.insert(f.recipe);
+            f.session.fireAllRules();
+            f.assertSingleScoring();
+            assertNull(f.recipe.getDishIntensity());
+            f.recipe.setPreparationMethod(PreparationMethod.BAKED);
+            f.recipe.setSauceIntensity(SauceIntensity.HIGH);
+            f.session.update(handle, f.recipe, "preparationMethod", "sauceIntensity");
+            f.session.fireAllRules();
+            assertEquals(DishIntensity.MEDIUM, f.recipe.getBaseDishIntensity());
+            assertEquals(DishIntensity.HIGH, f.recipe.getDishIntensity());
+            f.assertSingleScoring();
+            assertEquals(0, f.session.fireAllRules());
+        } finally {
+            f.session.dispose();
+        }
+    }
+
+    private static DishIntensity expectedFinal(DishIntensity initial, SauceIntensity sauce) {
+        return switch (sauce) {
+            case NONE, LOW -> initial;
+            case MEDIUM -> initial == DishIntensity.HIGH ? DishIntensity.HIGH : DishIntensity.MEDIUM;
+            case HIGH -> DishIntensity.HIGH;
+        };
+    }
+
     private static Recipe recipe(MeatIntensity intensity, PreparationMethod method) {
         Meat meat = new Meat();
         meat.setId(1L);
