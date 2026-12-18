@@ -17,10 +17,12 @@ rule "Recept sadrzi meso"
 
 when
 	$wine : Wine($meats : meatList)
-	$rec: Recipe( meat memberOf $meats )
+	$rec: Recipe( meat memberOf $meats, meatScored == false )
 then
 	$rec.addScore(50);
 	System.out.println("Dodali smo "+ $rec.getName()+ " score 50");
+
+	 modify($rec) { setMeatScored(true) }
 
 end
 
@@ -28,10 +30,12 @@ rule "Recept sadrzi sos"
 
 when
 	$wine : Wine($sauces : sauceList)
-	$r: Recipe( sauce memberOf $sauces )
+	$r: Recipe( sauce memberOf $sauces, sauceScored == false)
 then
 	$r.addScore(30);
 	System.out.println("Dodali smo "+ $r.getName()+ " score 30");
+
+	modify($r){ setSauceScored(true)}
 	
 end
 
@@ -41,10 +45,75 @@ rule "Recept sadrzi bar jedan zacin "
 	salience -10
 	when
 		$wine: Wine($spices : spiceList)
-		$r: Recipe()
+		$r: Recipe(spiceScored == false)
 		eval($r.containsSpice($spices))
+
 		
 	then
 		$r.addScore(20);
 		System.out.println("Dodali smo "+ $r.getName()+ " score 20");
+		modify($r){setSpiceScored(true)}
+end
+
+rule "Nizak intenzitet mesa i izrazena priprema"
+when
+    $recipe : Recipe(
+        baseDishIntensity == null,
+        meat!= null,
+        meat.intensity == MeatIntensity.LOW,
+        preparationMethod in (
+            PreparationMethod.BAKED,
+            PreparationMethod.GRILLED,
+            PreparationMethod.FRIED
+        )
+    )
+then
+    modify($recipe) {
+        setBaseDishIntensity(DishIntensity.MEDIUM)
+    }
+end
+
+rule "Srednji ili visok intenzitet mesa i izrazena priprema"
+when
+    $recipe : Recipe(
+        baseDishIntensity == null,
+        meat!= null,
+        meat.intensity in(
+          MeatIntensity.MEDIUM,
+          MeatIntensity.HIGH),
+
+        preparationMethod in (
+            PreparationMethod.BAKED,
+            PreparationMethod.GRILLED,
+            PreparationMethod.FRIED
+        )
+    )
+then
+    modify($recipe) {
+        setBaseDishIntensity(DishIntensity.HIGH)
+    }
+end
+
+rule "Blag nacin pripreme mesa"
+when
+    $recipe : Recipe(
+        baseDishIntensity == null,
+        meat!= null,
+        meat.intensity != null,
+
+        preparationMethod in (
+            PreparationMethod.BOILED,
+            PreparationMethod.STEAMED,
+            PreparationMethod.POACHED,
+            PreparationMethod.STEWED
+        )
+    )
+then
+    modify($recipe) {
+        setBaseDishIntensity(DishIntensity.valueOf(
+                            $recipe.getMeat().getIntensity().name()
+                            )
+                      )
+
+    }
 end

@@ -40,10 +40,22 @@ public class Recipe {
 	private SauceIntensity sauceIntensity;
 
 	@Transient
+	private DishIntensity baseDishIntensity;
+
+	@Transient
 	private DishIntensity dishIntensity;
 	
 	@Transient
 	private int score;
+
+	@Transient
+	private boolean meatScored;
+
+	@Transient
+	private boolean sauceScored;
+
+	@Transient
+	private boolean spiceScored;
 	
 	
 	
@@ -137,6 +149,13 @@ public class Recipe {
         this.sauceIntensity = sauceIntensity;
     }
 
+    public DishIntensity getBaseDishIntensity() { return baseDishIntensity;
+    }
+
+    public void setBaseDishIntensity(DishIntensity baseDishIntensity) {
+		this.baseDishIntensity = baseDishIntensity;
+    }
+
     public DishIntensity getDishIntensity() { return dishIntensity;
     }
 
@@ -152,16 +171,27 @@ public class Recipe {
 		this.score = score;
 	}
 
+    public boolean isMeatScored() {
+        return meatScored;
+    }
 
+    public void setMeatScored(boolean meatScored) {
+        this.meatScored = meatScored;
+    }
 
-	
-	
-	
-	
-	
-	
-	
-	
-	
+    public boolean isSauceScored() {
+        return sauceScored;
+    }
 
+    public void setSauceScored(boolean sauceScored) {
+        this.sauceScored = sauceScored;
+    }
+
+    public boolean isSpiceScored() {
+        return spiceScored;
+    }
+
+    public void setSpiceScored(boolean spiceScored) {
+        this.spiceScored = spiceScored;
+    }
 }
