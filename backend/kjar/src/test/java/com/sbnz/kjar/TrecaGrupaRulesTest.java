@@ -222,6 +222,88 @@ class TrecaGrupaRulesTest {
         }
     }
 
+    @Test
+    void thirdLevelCoversNineCombinationsAndDoesNotChangeScore() {
+        for (DishIntensity dish : DishIntensity.values()) {
+            for (WineBody body : WineBody.values()) {
+                KieSession session = base.newKieSession();
+                try {
+                    Wine wine = new Wine();
+                    wine.setWineBody(body);
+                    Recipe recipe = new Recipe();
+                    recipe.setDishIntensity(dish);
+                    recipe.setScore(73);
+                    session.insert(wine);
+                    session.insert(recipe);
+                    assertEquals(1, session.fireAllRules(), dish + " / " + body);
+                    int difference = Math.abs(dish.getLevel() - body.getLevel());
+                    assertEquals(difference == 0 ? 15 : difference == 1 ? -15 : -30,
+                            recipe.getIntensityAdjustment(), dish + " / " + body);
+                    assertEquals(73, recipe.getScore());
+                    assertNull(recipe.getTotalScore());
+                    assertEquals(0, session.fireAllRules());
+                } finally {
+                    session.dispose();
+                }
+            }
+        }
+    }
+
+    @Test
+    void missingThirdLevelInputsDoNotProduceAdjustment() {
+        for (DishIntensity dish : DishIntensity.values()) {
+            KieSession session = base.newKieSession();
+            try {
+                Recipe recipe = new Recipe();
+                recipe.setDishIntensity(dish);
+                session.insert(recipe);
+                session.insert(new Wine());
+                assertEquals(0, session.fireAllRules());
+                assertNull(recipe.getIntensityAdjustment());
+            } finally { session.dispose(); }
+        }
+        for (WineBody body : WineBody.values()) {
+            KieSession session = base.newKieSession();
+            try {
+                Wine wine = new Wine();
+                wine.setWineBody(body);
+                Recipe recipe = new Recipe();
+                session.insert(wine);
+                session.insert(recipe);
+                assertEquals(0, session.fireAllRules());
+                assertNull(recipe.getIntensityAdjustment());
+            } finally { session.dispose(); }
+        }
+    }
+
+    @Test
+    void allThreeLevelsFollowScoringWithoutDuplicateAwards() {
+        Fixture f = new Fixture(null);
+        try {
+            f.wine.setWineBody(WineBody.FULL);
+            f.session.insert(f.wine);
+            FactHandle handle = f.session.insert(f.recipe);
+            f.session.fireAllRules();
+            f.assertSingleScoring();
+            assertNull(f.recipe.getIntensityAdjustment());
+            f.recipe.setPreparationMethod(PreparationMethod.BAKED);
+            f.recipe.setSauceIntensity(SauceIntensity.NONE);
+            f.session.update(handle, f.recipe, "preparationMethod", "sauceIntensity");
+            f.session.fireAllRules();
+            assertEquals(DishIntensity.MEDIUM, f.recipe.getBaseDishIntensity());
+            assertEquals(DishIntensity.MEDIUM, f.recipe.getDishIntensity());
+            assertEquals(-15, f.recipe.getIntensityAdjustment());
+            assertNull(f.recipe.getTotalScore());
+            f.assertSingleScoring();
+            assertEquals(0, f.session.fireAllRules());
+            f.session.update(handle, f.recipe, "dishIntensity");
+            f.session.fireAllRules();
+            assertEquals(-15, f.recipe.getIntensityAdjustment());
+            f.assertSingleScoring();
+            assertEquals(0, f.session.fireAllRules());
+        } finally { f.session.dispose(); }
+    }
+
     private static DishIntensity expectedFinal(DishIntensity initial, SauceIntensity sauce) {
         return switch (sauce) {
             case NONE, LOW -> initial;

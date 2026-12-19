@@ -149,46 +149,56 @@ public class DroolsServiceImpl implements DroolsService{
 
 	@Override
 	public Collection<Recipe> findRecipes(String wineName) {
+
+		Wine wine = wineRepository.findByNameIgnoreCase(wineName);
+		if(wine == null) {
+			return Collections.emptyList();
+
+		}
 		
 		KieServices ks = KieServices.Factory.get();
 		KieContainer kieContainer = ks.getKieClasspathContainer();
     	KieSession kieSession = kieContainer.newKieSession("ksession-rules");
     	
-    	
-    	Collection<Recipe> recipeList = recipeRepository.findAll();
-    	
-    	
-    	for(Recipe r : recipeList) {
-    		kieSession.insert(r);
-    		
-    	}
-    	
-    	
-    	Wine wine = wineRepository.findByNameIgnoreCase(wineName);
-    	 if(wine == null) {
-    		 return Collections.emptyList(); 
-    		 
-    	 }
-    	
-    	kieSession.insert(wine);
-    	
-    	int fired = kieSession.fireAllRules();
-    	System.out.println("Broj aktiviranih pravila "+ fired);
-    	
-    	QueryResults results = kieSession.getQueryResults("receptiZaVino", wine);
-    	
-    	List<Recipe> matchedRecipes = new ArrayList<>();
-    	
-    	for(QueryResultsRow row : results ) {
-    		
-    		Recipe r = (Recipe) row.get("$recipe");
-    		matchedRecipes.add(r);
-    		
-    	}
-    	matchedRecipes.sort(Comparator.comparingInt(Recipe:: getScore).reversed());
-    	kieSession.dispose();
-    	
-		return matchedRecipes;
+    	try {
+
+
+			Collection<Recipe> recipeList = recipeRepository.findAll();
+
+			for (Recipe r : recipeList) {
+				r.resetInferenceState();
+				kieSession.insert(r);
+
+			}
+
+			kieSession.insert(wine);
+
+			int fired = kieSession.fireAllRules();
+			System.out.println("Broj aktiviranih pravila " + fired);
+
+
+			List<Recipe> matchedRecipes = new ArrayList<>();
+
+
+			for (Recipe r : recipeList) {
+				if (r.getScore() > 0 && r.getIntensityAdjustment() != null) {
+					r.setTotalScore(r.getScore() + r.getIntensityAdjustment());
+					if (r.getTotalScore() > 0) {
+						matchedRecipes.add(r);
+					}
+
+				}
+
+			}
+			matchedRecipes.sort(Comparator.comparingInt(Recipe::getTotalScore).reversed());
+
+
+			return matchedRecipes;
+		}
+		finally{
+
+			kieSession.dispose();
+		}
 	}
 
 

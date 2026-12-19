@@ -4,14 +4,6 @@ import com.sbnz.model.*;
 
 
 
-query "receptiZaVino"(Wine $wine)
-	$recipe : Recipe(
-		meat memberOf $wine.meatList
-		|| sauce memberOf $wine.sauceList
-		|| eval(containsSpice($wine.spiceList))
-	)
-end	
-
 
 rule "Recept sadrzi meso"
 
@@ -182,6 +174,52 @@ when
 then
     modify($recipe) {
         setDishIntensity(DishIntensity.HIGH)
+
+
+    }
+end
+
+rule "Potpuno poklapanje intenziteta jela i punoće vina"
+when
+    $wine: Wine(wineBody!= null)
+    $recipe: Recipe(dishIntensity!= null,
+             intensityAdjustment == null)
+    eval(Math.abs($wine.getWineBody().getLevel()- $recipe.getDishIntensity().getLevel()) ==0)
+
+then
+    modify($recipe) {
+        setIntensityAdjustment(15)
+
+
+    }
+end
+
+
+rule "Delimicno poklapanje intenziteta jela i punoće vina"
+when
+    $wine: Wine(wineBody!= null)
+    $recipe: Recipe(dishIntensity!= null,
+             intensityAdjustment == null)
+    eval(Math.abs($wine.getWineBody().getLevel()- $recipe.getDishIntensity().getLevel()) == 1)
+
+then
+    modify($recipe) {
+        setIntensityAdjustment(-15)
+
+
+    }
+end
+
+rule "Nepoklapanje intenziteta jela i punoće vina"
+when
+    $wine: Wine(wineBody!= null)
+    $recipe: Recipe(dishIntensity!= null,
+             intensityAdjustment == null)
+    eval(Math.abs($wine.getWineBody().getLevel()- $recipe.getDishIntensity().getLevel()) == 2)
+
+then
+    modify($recipe) {
+        setIntensityAdjustment(-30)
 
 
     }

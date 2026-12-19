@@ -56,6 +56,12 @@ public class Recipe {
 
 	@Transient
 	private boolean spiceScored;
+
+	@Transient
+	private Integer intensityAdjustment;
+
+	@Transient
+	private Integer totalScore;
 	
 	
 	
@@ -83,6 +89,19 @@ public class Recipe {
 			}
 		}
 		return false;
+	}
+
+	public void resetInferenceState() {
+		this.score = 0;
+
+		this.meatScored = false;
+		this.sauceScored = false;
+		this.spiceScored = false;
+
+		this.baseDishIntensity = null;
+		this.dishIntensity = null;
+		this.intensityAdjustment = null;
+		this.totalScore = null;
 	}
 	
 	public Long getId() {
@@ -193,5 +212,21 @@ public class Recipe {
 
     public void setSpiceScored(boolean spiceScored) {
         this.spiceScored = spiceScored;
+    }
+
+    public Integer getIntensityAdjustment() {
+        return intensityAdjustment;
+    }
+
+    public void setIntensityAdjustment(Integer intensityAdjustment) {
+        this.intensityAdjustment = intensityAdjustment;
+    }
+
+    public Integer getTotalScore() {
+        return totalScore;
+    }
+
+    public void setTotalScore(Integer totalScore) {
+        this.totalScore = totalScore;
     }
 }
