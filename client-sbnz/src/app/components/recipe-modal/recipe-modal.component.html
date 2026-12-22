@@ -5,7 +5,7 @@
 
     <div class="score">
       <span *ngFor="let star of [1,2,3,4,5]; let i = index">
-        {{ i < getStars(recipe.score) ? '⭐' : '☆' }}
+        {{ i < getStars(recipe.totalScore) ? '⭐' : '☆' }}
       </span>
       <div class="score-label">
         Nivo kompatibilnosti sa vinom
@@ -14,7 +14,17 @@
   
     <div class="section">
       <h3>🥩 Meso</h3>
-      <p>{{ recipe.meat.name }}</p>
+      <p>{{ recipe.meat?.name ?? 'Nije dostupno' }}</p>
+    </div>
+
+    <div class="section" *ngIf="isRecommendation">
+      <h3>Zašto preporučujemo ovo jelo?</h3>
+      <p>Kompatibilnost sastojaka: {{ recipe.score != null ? recipe.score + ' / 100' : 'Nije dostupno' }}</p>
+      <p>Konačni intenzitet jela: {{ dishIntensityLabel(recipe.dishIntensity) }}</p>
+      <p>Punoća odabranog vina: {{ wineBodyLabel(wine?.wineBody) }}</p>
+      <p>Korekcija intenziteta: {{ recipe.intensityAdjustment != null ? (recipe.intensityAdjustment > 0 ? '+' : '') + recipe.intensityAdjustment : 'Nije dostupno' }}</p>
+      <p>Konačno bodovanje: {{ recipe.totalScore != null ? recipe.totalScore + ' / 115' : 'Nije dostupno' }}</p>
+      <p>{{ adjustmentExplanation(recipe.intensityAdjustment) }}</p>
     </div>
 
   

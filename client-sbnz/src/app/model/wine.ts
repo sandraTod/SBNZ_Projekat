@@ -6,6 +6,7 @@ export interface Wine{
     year: number;
     wineColor: string;
     wineSugar: string;
+    wineBody?: 'LIGHT' | 'MEDIUM' | 'FULL' | null;
     meatList: Meat[];
     sauceList: any[];
     spiceList: any[];

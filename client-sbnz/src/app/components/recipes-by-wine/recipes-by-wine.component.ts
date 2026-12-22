@@ -4,6 +4,8 @@ import { Component, OnInit } from '@angular/core';
 import { Wine } from 'src/app/model/wine';
 import { Recipe } from 'src/app/model/recipe';
 import { MatDialog } from '@angular/material/dialog';
+import { forkJoin, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
 @Component({
   selector: 'app-recipes-by-wine',
@@ -15,16 +17,24 @@ export class RecipesByWineComponent implements OnInit {
   wineName!: String;
   recipes: Recipe[] = [];
   searched = false;
+  selectedWine: Wine | null = null;
+  private searchId = 0;
   constructor(private userService: UserService, private dialog: MatDialog) { }
 
   ngOnInit(): void {
   }
 
   findRecipes(){
-    this.userService.findReciperByWine(this.wineName).subscribe(data => {
-      this.recipes = data;
+    const wineName = String(this.wineName);
+    const searchId = ++this.searchId;
+    forkJoin({
+      recipes: this.userService.findReciperByWine(wineName),
+      wines: this.userService.filterWines({}).pipe(catchError(() => of([] as Wine[])))
+    }).subscribe(({ recipes, wines }) => {
+      if (searchId !== this.searchId) { return; }
+      this.recipes = recipes;
+      this.selectedWine = wines.find(wine => wine.name?.toLowerCase() === wineName.toLowerCase()) ?? null;
       this.searched = true;
-      console.log(this.recipes);
     });
 
   }
@@ -35,7 +45,9 @@ export class RecipesByWineComponent implements OnInit {
       width: '50%',
       height: '500px',
       data:{
-        recipe: recipe
+        recipe: recipe,
+        wine: this.selectedWine,
+        recommendation: true
       } 
 
     });
