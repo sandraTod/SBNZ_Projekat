@@ -13,22 +13,23 @@ import { NgModule, Component } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { WineComponent } from './components/wine/wine.component';
 import { HomeComponent } from './components/home/home.component';
+import { AuthGuard } from './guards/auth.guard';
 
 const routes: Routes = [
-  {path: 'adminPage', component: AdminPageComponent},
-  {path: 'userPage', component: UserPageComponent},
+  {path: 'adminPage', component: AdminPageComponent, canActivate: [AuthGuard], data: {role: 'SYSTEM_ADMIN'}},
+  {path: 'userPage', component: UserPageComponent, canActivate: [AuthGuard], data: {role: 'USER'}},
   {path: 'home', component: HomeComponent},
-  {path: 'wines', component: WineComponent},
-  {path: 'meats', component: MeatComponent},
-  {path: 'sauces', component: SauceComponent},
-  {path: 'spices', component: SpiceComponent},
-  {path: 'users', component: UserComponent},
+  {path: 'wines', component: WineComponent, canActivate: [AuthGuard], data: {role: 'SYSTEM_ADMIN'}},
+  {path: 'meats', component: MeatComponent, canActivate: [AuthGuard], data: {role: 'SYSTEM_ADMIN'}},
+  {path: 'sauces', component: SauceComponent, canActivate: [AuthGuard], data: {role: 'SYSTEM_ADMIN'}},
+  {path: 'spices', component: SpiceComponent, canActivate: [AuthGuard], data: {role: 'SYSTEM_ADMIN'}},
+  {path: 'users', component: UserComponent, canActivate: [AuthGuard], data: {role: 'SYSTEM_ADMIN'}},
   {path: 'login', component: LoginComponent},
-  {path: 'perfectWine', component: FindPerfectWineComponent},
-  {path: 'wineRanking', component: FindWineListComponent},
-  {path: 'recipesByWine', component: RecipesByWineComponent},
-  {path: 'filter', component: FilterWinesComponent},
-  {path: '', component: LoginComponent}
+  {path: 'perfectWine', component: FindPerfectWineComponent, canActivate: [AuthGuard], data: {role: 'USER'}},
+  {path: 'wineRanking', component: FindWineListComponent, canActivate: [AuthGuard], data: {role: 'USER'}},
+  {path: 'recipesByWine', component: RecipesByWineComponent, canActivate: [AuthGuard], data: {role: 'USER'}},
+  {path: 'filter', component: FilterWinesComponent, canActivate: [AuthGuard], data: {role: 'USER'}},
+  {path: '', redirectTo: '/home', pathMatch: 'full'}
 ];
 
 @NgModule({

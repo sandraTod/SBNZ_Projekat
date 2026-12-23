@@ -14,17 +14,21 @@ export class AppComponent {
   constructor(private router : Router){}
 
   isLoggedIn(){
-    return !LoggedUtils.isEmpty();
+    return !!LoggedUtils.getRole();
   }
 
   getRole(){
     return LoggedUtils.getRole();
   }
 
+  isLoginPage(): boolean {
+    return this.router.url.split('?')[0] === '/login';
+  }
+
   logout(){
 
     localStorage.removeItem("loggedUser");
-    this.router.navigate(['/login']);
+    this.router.navigate(['/home']);
   }
 
   reloadRoute(route: string) {

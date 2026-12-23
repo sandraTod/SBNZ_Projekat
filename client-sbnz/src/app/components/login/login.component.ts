@@ -1,5 +1,5 @@
 import { LoggedUtils } from './../../utils/loggedUtils';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { UserService } from './../../services/user.service';
 import { Component, OnInit } from '@angular/core';
 import { catchError } from 'rxjs/operators';
@@ -16,7 +16,7 @@ export class LoginComponent implements OnInit {
   username: string = "";
   password: string = "";
   loginError = "";
-  constructor(private userService: UserService, private router: Router) { }
+  constructor(private userService: UserService, private router: Router, private route: ActivatedRoute) { }
 
   ngOnInit(): void {
   }
@@ -45,7 +45,9 @@ export class LoginComponent implements OnInit {
       }
       else
       {
-        this.router.navigate(['/home'])
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+        const allowed = ['/perfectWine', '/wineRanking', '/recipesByWine', '/filter', '/userPage'];
+        this.router.navigateByUrl(returnUrl && allowed.includes(returnUrl) ? returnUrl : '/home');
 
       }
      

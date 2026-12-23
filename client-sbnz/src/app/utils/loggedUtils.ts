@@ -19,12 +19,15 @@ export class LoggedUtils{
     }
 
     static getRole(){
-        if(LoggedUtils.getToken()!= null){
-
-            let userRole: any = LoggedUtils.getDecoded();
-            var role = userRole.role.authority;
+        try {
+            if (LoggedUtils.getToken() == null) return undefined;
+            const user: any = LoggedUtils.getDecoded();
+            if (typeof user.exp !== 'number' || user.exp * 1000 <= Date.now()) return undefined;
+            const role = user.role?.authority;
+            return role === 'USER' || role === 'SYSTEM_ADMIN' ? role : undefined;
+        } catch {
+            return undefined;
         }
-        return role;
     }
 
 
