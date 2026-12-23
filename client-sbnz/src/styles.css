@@ -2,5 +2,51 @@
 
 @import "~bootstrap/dist/css/bootstrap.min.css";
 
+:root {
+  --harmonia-burgundy: #722F37;
+  --harmonia-deep-burgundy: #481C26;
+  --harmonia-cream: #F8F5EF;
+  --harmonia-gold: #B69A65;
+  --harmonia-text: #292524;
+  --harmonia-font-display: 'Cormorant Garamond', Georgia, serif;
+  --harmonia-font-body: 'Jost', 'Helvetica Neue', sans-serif;
+}
+
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: url('assets/wine-food-photo.jpg') center / cover fixed;
+}
+
+.harmonia-user {
+  min-height: 100vh;
+  background: var(--harmonia-cream);
+  color: var(--harmonia-text);
+  font-family: var(--harmonia-font-body);
+}
+
+.harmonia-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.4rem;
+  border: 1px solid var(--harmonia-burgundy);
+  border-radius: 2px;
+  background: var(--harmonia-burgundy);
+  color: #fff;
+  font-family: var(--harmonia-font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.harmonia-button:hover,
+.harmonia-button:focus-visible {
+  background: var(--harmonia-deep-burgundy);
+  border-color: var(--harmonia-deep-burgundy);
+  color: #fff;
+}

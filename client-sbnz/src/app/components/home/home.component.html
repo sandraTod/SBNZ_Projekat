@@ -1,0 +1,25 @@
+<main class="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">DVA SVETA. JEDNA SAVRŠENA HARMONIJA.</p>
+      <h1 id="hero-title">Umetnost <em>uparivanja.</em></h1>
+      <p class="hero-description">Otkrijte vino koje odgovara vašem ukusu i jela koja ističu njegov karakter.</p>
+      <button type="button" class="harmonia-button hero-button" (click)="scrollToFeatures(discoverSection)">Istražite svet ukusa <span aria-hidden="true">→</span></button>
+    </div>
+    <img class="hero-image" src="assets/harmonia-hero.jpg" alt="Čaša vina i servirano jelo u restoranu">
+  </section>
+
+  <section #discoverSection class="discover" aria-labelledby="discover-title">
+    <div class="discover-heading">
+      <p class="eyebrow">SVET UKUSA</p>
+      <h2 id="discover-title">Pronađite svoju <em>harmoniju.</em></h2>
+    </div>
+    <div class="feature-grid">
+      <a class="feature" routerLink="/perfectWine"><img class="feature-image" src="assets/find-wine.jpg" alt=""><span class="feature-number">01</span><h3>Pronađi vino</h3><p>Otkrijte vino koje najbolje odgovara vašem ukusu.</p><span class="feature-arrow" aria-hidden="true">↗</span></a>
+      <a class="feature" routerLink="/wineRanking"><img class="feature-image" src="assets/wine-recommendations.jpg" alt=""><span class="feature-number">02</span><h3>Preporuke vina</h3><p>Istražite izbor vina prilagođen vašim preferencijama.</p><span class="feature-arrow" aria-hidden="true">↗</span></a>
+      <a class="feature" routerLink="/recipesByWine"><img class="feature-image" src="assets/food-pairing.jpg" alt=""><span class="feature-number">03</span><h3>Jela uz vino</h3><p>Pronađite idealno jelo uz odabrano vino.</p><span class="feature-arrow" aria-hidden="true">↗</span></a>
+      <a class="feature" routerLink="/filter"><img class="feature-image" src="assets/wine-collection.jpg" alt=""><span class="feature-number">04</span><h3>Kolekcija vina</h3><p>Istražite vina prema njihovim karakteristikama.</p><span class="feature-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer class="home-footer">HARMONIA</footer>

@@ -45,7 +45,7 @@ export class LoginComponent implements OnInit {
       }
       else
       {
-        this.router.navigate(['userPage'])
+        this.router.navigate(['/home'])
 
       }
      

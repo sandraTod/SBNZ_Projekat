@@ -1,3 +1,4 @@
+<div [class.harmonia-user]="isLoggedIn() && getRole() === 'USER'">
 <div *ngIf="isLoggedIn()== true">
 
   <nav class="navbar  navbar-expand-sm navbar-dark bg-dark " *ngIf ="getRole() == 'SYSTEM_ADMIN'" style="height: 50px;" >
@@ -12,19 +13,26 @@
        
   </nav>
 
-  <nav class="navbar  navbar-expand-sm navbar-dark bg-dark " *ngIf ="getRole() == 'USER'" style="height: 50px;" >
-    <ul class="navbar-nav">
-      <li class="nav-item"><a class=" nav-link" href="#" style=" margin-left: 50px; ;color: white; font-size: small;" [routerLink]="['/perfectWine']" routerLinkActive="router-link-active"  (click)="reloadRoute('/perfectWine')">Pronadji Vino</a> </li> 
-      <li class="nav-item"><a class=" nav-link " href="#" style=" color: white;font-size: small;" [routerLink]="['/wineRanking']" routerLinkActive="router-link-active"  (click)="reloadRoute('/wineRanking')">Kompatibilna Vina </a></li>
-      <li class="nav-item"><a class=" nav-link " href="#" style=" color: white;font-size: small;" [routerLink]="['/recipesByWine']" routerLinkActive="router-link-active" (click)="reloadRoute('/recipesByWine')">Unesi Vino </a></li>
-      <li class="nav-item"><a class=" nav-link " href="#" style=" color: white;font-size: small;" [routerLink]="['/filter']" routerLinkActive="router-link-active" (click)="reloadRoute('/filter')" > Filter </a></li>
-      <li calss = "nav-item"> <a class="nav-link " href="#" style=" color: white;font-size: small ; margin-left: 800px;" (click)="logout()">LOGOUT</a> </li>
+  <nav class="harmonia-nav" *ngIf="getRole() == 'USER'" aria-label="Korisnička navigacija">
+    <a class="harmonia-brand" [routerLink]="['/home']" aria-label="Harmonia, početna stranica">
+      <svg class="harmonia-brand-icon" viewBox="0 0 32 44" fill="none" aria-hidden="true">
+        <path d="M8 3h16l-1.5 12c-.5 4.4-3 7-6.5 7s-6-2.6-6.5-7L8 3ZM10 13h12M16 22v15M10 40h12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="harmonia-brand-text"><span class="harmonia-brand-name">HARMONIA</span><span class="harmonia-brand-subtitle">WINE &amp; FOOD PAIRING</span></span>
+    </a>
+    <ul class="harmonia-links">
+      <li><a [routerLink]="['/home']" routerLinkActive="is-active">Početna</a></li>
+      <li><a [routerLink]="['/perfectWine']" routerLinkActive="is-active" (click)="reloadRoute('/perfectWine')">Pronađi vino</a></li>
+      <li><a [routerLink]="['/wineRanking']" routerLinkActive="is-active" (click)="reloadRoute('/wineRanking')">Preporuke vina</a></li>
+      <li><a [routerLink]="['/recipesByWine']" routerLinkActive="is-active" (click)="reloadRoute('/recipesByWine')">Jela uz vino</a></li>
+      <li><a [routerLink]="['/filter']" routerLinkActive="is-active" (click)="reloadRoute('/filter')">Kolekcija vina</a></li>
     </ul>
-     
-</nav>
+    <button type="button" class="harmonia-button harmonia-logout" (click)="logout()">Odjava</button>
+  </nav>
 
 </div>
 
 
 
 <router-outlet></router-outlet>
+</div>

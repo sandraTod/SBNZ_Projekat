@@ -12,10 +12,12 @@ import { AdminPageComponent } from './components/admin-page/admin-page.component
 import { NgModule, Component } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { WineComponent } from './components/wine/wine.component';
+import { HomeComponent } from './components/home/home.component';
 
 const routes: Routes = [
   {path: 'adminPage', component: AdminPageComponent},
   {path: 'userPage', component: UserPageComponent},
+  {path: 'home', component: HomeComponent},
   {path: 'wines', component: WineComponent},
   {path: 'meats', component: MeatComponent},
   {path: 'sauces', component: SauceComponent},
