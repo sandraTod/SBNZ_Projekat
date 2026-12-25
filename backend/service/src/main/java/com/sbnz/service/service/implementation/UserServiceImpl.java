@@ -47,7 +47,7 @@ public class UserServiceImpl implements UserService {
 		old.setCity(toUpdate.getCity());
 		old.setName(toUpdate.getName());
 		old.setLastname(toUpdate.getLastname());
-		if(!old.getPassword().equals(toUpdate.getPassword())) {
+		if(toUpdate.getPassword() != null && !toUpdate.getPassword().isEmpty()) {
 			
 			PasswordEncoder enc = new BCryptPasswordEncoder();
 			String encoded = enc.encode(toUpdate.getPassword());

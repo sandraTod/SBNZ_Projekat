@@ -41,7 +41,6 @@ export class AddUserComponent implements OnInit {
     else{
       this.isSame = false;
     }
-    console.log(this.newUser.password+ " "+ this.repeatPass);
     console.log(this.isSame);
 
   }

@@ -21,23 +21,14 @@ export class UserDetailsComponent implements OnInit {
 
   ngOnInit(): void {
 
-    this.user = this.data.user;
+    this.user = { ...this.data.user, password: '' };
 
   }
 
   comparePass(){
 
-    if(this.newPass == this.repeatPass){
-      this.isSame = true;
-
-      this.user.password = this.newPass;
-    }
-
-    else{
-      this.isSame = false;
-    }
-    
-    console.log(this.newPass+ " "+ this.repeatPass);
+    this.isSame = this.newPass === this.repeatPass;
+    this.user.password = this.isSame ? this.newPass : '';
   }
 
   updateUser(){

@@ -37,8 +37,6 @@ public class AuthenticationRestController {
 		System.err.println("usao");
         // Perform the security
 		
-		UsernamePasswordAuthenticationToken authToken  = new UsernamePasswordAuthenticationToken(authenticationRequest.getUsername(),authenticationRequest.getPassword());
-		System.out.println("Tu sam "+authToken.getCredentials());
 		System.out.println("Username "+ authenticationRequest.getUsername());
 		
         final Authentication authentication = authenticationManager.authenticate(
@@ -48,7 +46,6 @@ public class AuthenticationRestController {
                 )
         );
         
-        System.out.println("Password "+ authenticationRequest.getPassword());
         SecurityContextHolder.getContext().setAuthentication(authentication);
         
 

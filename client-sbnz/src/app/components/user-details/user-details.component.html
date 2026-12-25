@@ -9,7 +9,7 @@
 
         <label for="password" class="col-sm-3 col-form-label"><b>Promeni password:</b></label>
         <div class=" input-container form-group col-sm-10 ">
-          <input type="password" class="form-control"  id = "password" name ="password" #password = "ngModel"  [(ngModel)]="newPass"  >
+          <input type="password" class="form-control"  id = "password" name ="password" #password = "ngModel"  [(ngModel)]="newPass" (input)="comparePass()" >
           <div [hidden]="password.valid || password.pristine" class="alert alert-danger" > Obavezno polje</div>
         </div>
 
@@ -56,5 +56,5 @@
         </div> 
 
     </div>
-    <button class="btn btn-dark btn-block " style="margin-top: 50px;"  [disabled]="!detailsUserForm.form.valid" name="updateUser" (click)= "updateUser()" type="submit"  >Submit</button>
+    <button class="btn btn-dark btn-block " style="margin-top: 50px;"  [disabled]="!detailsUserForm.form.valid || ((newPass || repeatPass) && !isSame)" name="updateUser" (click)= "updateUser()" type="submit"  >Submit</button>
 </form>

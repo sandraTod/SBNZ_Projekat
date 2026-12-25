@@ -44,6 +44,8 @@ public class User{
 	@Enumerated(EnumType.STRING)
 	private UserType role;
 
+
+
 	public Long getId() {
 		return id;
 	}
