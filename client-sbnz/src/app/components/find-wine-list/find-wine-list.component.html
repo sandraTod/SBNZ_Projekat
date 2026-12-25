@@ -1,28 +1,30 @@
-<div class="form-container">
-
-    <!-- Trenutno pitanje -->
-    <div *ngIf="!currentQuestion?.done" class ="quiz-card">
-      <h2 class = "quiz-title">{{ currentQuestion?.text }}</h2>
-  
-      <div class="quiz-options">
-        <button class = "quiz-options"
-          *ngFor="let opt of currentQuestion?.options"
-          (click)="chooseOption(opt)">
-          {{ opt }}
+<section class="hquiz-layout" *ngIf="wineList == null">
+  <div class="hquiz-photo"><img src="assets/harmonia-quiz.png" alt=""></div>
+  <div class="hquiz-panel">
+    <div class="hquiz-content" *ngIf="currentQuestion && !currentQuestion.done">
+      <p class="hquiz-eyebrow">{{ currentQuestion.id === 'Q1' ? 'PUTOVANJE KROZ UKUSE' : (selectedKitchen === 'Americka' ? 'Američka' : selectedKitchen === 'Meksicka' ? 'Meksička' : selectedKitchen) }}</p>
+      <h1 class="hquiz-title" *ngIf="currentQuestion.id === 'Q1'">Izaberite svoju <em>kuhinju.</em></h1>
+      <h1 class="hquiz-title" *ngIf="currentQuestion.id !== 'Q1'">{{ currentQuestion.text }}</h1>
+      <p class="hquiz-intro" *ngIf="currentQuestion.id === 'Q1'">Svaka kuhinja ima svoj karakter. Otkrijte vino koje ga najbolje prati.</p>
+      <div class="hquiz-options" [class.hquiz-cuisines]="currentQuestion.id === 'Q1'">
+        <button type="button" class="hquiz-option" *ngFor="let opt of currentQuestion.options" (click)="chooseOption(opt)">
+          <svg *ngIf="currentQuestion.id === 'Q1'" class="hquiz-icon" aria-hidden="true"><use [attr.href]="'assets/harmonia-cuisines.svg#' + opt"></use></svg>
+          <span>{{ opt === 'Americka' ? 'Američka' : opt === 'Meksicka' ? 'Meksička' : opt }}</span><span class="hquiz-indicator" aria-hidden="true">✓</span>
         </button>
       </div>
     </div>
-  
-    <!-- Zavrsetak -->
-    <div class = "quiz-card" *ngIf= "currentQuestion?.done && wineList == null">
-      <h2 class="quiz-title">Hvala!:D </h2>
-      <p class="quiz-text">Analiziram odgovore i pronalazim savrseno vino za vas…</p>
-      <div class="quiz-actions">
-        <button class= "primary-btn"  (click)="sendToBackend()">Posalji podatke</button>
-        <button class = "secondary-btn" (click) = "resetAnswers()"> Nova porudzbina</button>
-      </div> 
-
+    <div class="hquiz-content" *ngIf="currentQuestion?.done">
+      <p class="hquiz-eyebrow">{{ selectedKitchen === 'Americka' ? 'Američka' : selectedKitchen === 'Meksicka' ? 'Meksička' : selectedKitchen }}</p>
+      <h1 class="hquiz-title">Hvala na odgovorima.</h1>
+      <p class="hquiz-intro">Sve je spremno da otkrijete vina za svoj izbor.</p>
+      <div class="hquiz-actions">
+        <button type="button" class="hquiz-submit" (click)="sendToBackend()">Istražite preporučena vina</button>
+        <button type="button" class="hquiz-reset" (click)="resetAnswers()">Nova porudžbina</button>
+      </div>
     </div>
+  </div>
+</section>
+<div class="form-container" *ngIf="wineList != null">
     <div *ngIf="wineList">
       <div class="wine-cards-container" *ngIf=" !wineList[0]?.isDessert">
         <div class="wine-card" *ngFor="let wine of wineList">
