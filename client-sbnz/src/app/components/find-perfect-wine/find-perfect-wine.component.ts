@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ThisReceiver } from '@angular/compiler';
+import { getWinePresentation, WinePresentation } from '../../model/wine-presentation';
 
 
 @Component({
@@ -20,6 +21,16 @@ export class FindPerfectWineComponent implements OnInit {
   currentQuestion: any = null;
   selectedKitchen: string = '';
   perfectWine : Wine | null = null;
+  resultReceived = false;
+  winePresentation?: WinePresentation;
+  ingredientGroups: { title: string; icon: string; names: string[] }[] = [];
+  characteristics: string[] = [];
+  imageUnavailable = false;
+  private requestVersion = 0;
+
+  get hasWineResult(): boolean {
+    return !!this.perfectWine?.name?.trim();
+  }
   
 
   
@@ -33,6 +44,11 @@ export class FindPerfectWineComponent implements OnInit {
 
 
   resetAnswers(){
+
+    this.requestVersion++;
+    this.perfectWine = null;
+    this.resultReceived = false;
+    this.imageUnavailable = false;
 
     this.answers = {
       Q1: null,
@@ -143,9 +159,42 @@ export class FindPerfectWineComponent implements OnInit {
     
     console.log(this.answersBack);
 
+    const version = ++this.requestVersion;
     this.userService.sendAnswers(this.answersBack).subscribe(data => {
+      if (version !== this.requestVersion) { return; }
       this.perfectWine = data;
-      console.log(this.perfectWine);
+      this.resultReceived = true;
+      if (!data?.name?.trim()) { return; }
+      this.winePresentation = getWinePresentation(data.name);
+      const displayNames: Record<string, string> = {
+        'pecurke': 'Pečurke', 'junece meso': 'Juneće meso', 'curetina': 'Ćuretina',
+        'pavo': 'Ćuretina', 'tomato paradajz': 'Paradajz', 'skoljke': 'Školjke',
+        'divljac': 'Divljač', 'muskatni orascic': 'Muskatni oraščić',
+        'zvezdasti anis': 'Zvezdasti anis', 'prah 5 zacina': 'Prah 5 začina',
+        'koren djumbira': 'Koren đumbira', 'secuanski biber': 'Sečuanski biber',
+        'cili paprike': 'Čili paprike', 'ljute papricice': 'Ljute papričice',
+        'suseni paradajz': 'Sušeni paradajz', 'persun': 'Peršun'
+      };
+      const uniqueNames = (items: { name: string }[] | null | undefined): string[] => {
+        const names = new Map<string, string>();
+        (items ?? []).forEach(item => {
+          const name = item?.name?.trim();
+          if (name) {
+            const display = displayNames[name.toLowerCase()] ?? name;
+            if (!names.has(display.toLowerCase())) { names.set(display.toLowerCase(), display); }
+          }
+        });
+        return Array.from(names.values());
+      };
+      this.ingredientGroups = [
+        { title: 'Meso', icon: 'meat', names: uniqueNames(data.meatList) },
+        { title: 'Sosovi', icon: 'sauce', names: uniqueNames(data.sauceList) },
+        { title: 'Začini', icon: 'spice', names: uniqueNames(data.spiceList) }
+      ].filter(group => group.names.length > 0);
+      const colors: Record<string, string> = { CRVENO: 'Crveno', BELO: 'Belo', ROZE: 'Roze' };
+      const sugars: Record<string, string> = { SUVO: 'Suvo', SLATKO: 'Slatko', POLUSUVO: 'Polusuvo', POLUSLATKO: 'Poluslatko' };
+      const bodies: Record<string, string> = { LIGHT: 'Lagano', MEDIUM: 'Srednje puno', FULL: 'Puno' };
+      this.characteristics = [colors[data.wineColor], sugars[data.wineSugar], data.year ? `${data.year}.` : '', data.wineBody ? bodies[data.wineBody] : ''].filter(Boolean);
   
     });
     

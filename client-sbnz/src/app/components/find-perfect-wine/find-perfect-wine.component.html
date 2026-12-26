@@ -1,4 +1,4 @@
-<section class="hquiz-layout" *ngIf="perfectWine == null">
+<section class="hquiz-layout" *ngIf="!resultReceived">
   <div class="hquiz-photo"><img src="assets/harmonia-quiz.png" alt=""></div>
   <div class="hquiz-panel">
     <div class="hquiz-content" *ngIf="currentQuestion && !currentQuestion.done">
@@ -24,54 +24,51 @@
     </div>
   </div>
 </section>
-<div class="form-container" *ngIf="perfectWine">
-    <div class="wine-card-single" *ngIf="perfectWine && !perfectWine.isDessert">
+<section class="wine-result" *ngIf="resultReceived">
+  <ng-container *ngIf="hasWineResult; else noWineResult">
+    <header class="wine-result__header">
+      <p class="wine-result__eyebrow">ODABRANO SAMO ZA VAS</p>
+      <h1>Vaše idealno <em>vino.</em></h1>
+    </header>
 
-      <h2 class="wine-title">{{ perfectWine?.name }}</h2>
-    
-      <div class="wine-basic-info">
-        <p><b>Godina:</b> {{ perfectWine?.year }}</p>
-        <p><b>Boja:</b> {{ perfectWine?.wineColor }}</p>
-        <p><b>Slatko/Suvo:</b> {{ perfectWine?.wineSugar }}</p>
-      </div>
-    
-      <div class="wine-section meat">
-        <h4>🥩 Meso</h4>
-        <ul class="pretty-list">
-          <li *ngFor="let meat of perfectWine.meatList">{{ meat.name }}</li>
-        </ul>
-      </div>
-    
-      <div class="wine-section sauce">
-        <h4>🍯 Sosevi</h4>
-        <ul class="pretty-list">
-          <li *ngFor="let sauce of perfectWine.sauceList">{{ sauce.name }}</li>
-        </ul>
-      </div>
-    
-      <div class="wine-section spice">
-        <h4>🌶 Zacini</h4>
-        <ul class="pretty-list">
-          <li *ngFor="let spice of perfectWine.spiceList">{{ spice.name }}</li>
-        </ul>
-      </div>
-    
-    </div>
+    <div class="wine-result__layout">
+      <figure class="wine-result__image" *ngIf="winePresentation && !imageUnavailable">
+        <img [src]="winePresentation.image" [alt]="perfectWine?.name" (error)="imageUnavailable = true">
+        <figcaption class="wine-result__note">Ilustrativna fotografija</figcaption>
+      </figure>
+      <div class="wine-result__content">
+        <h2>{{ winePresentation?.displayName || perfectWine?.name }}</h2>
+        <p class="wine-result__characteristics" *ngIf="characteristics.length">{{ characteristics.join(' · ') }}</p>
+        <p class="wine-result__description" *ngIf="winePresentation">{{ winePresentation.description }}</p>
 
-    <div class = "wine-card-single" *ngIf="perfectWine?.isDessert">
-      <h4>🍰 Desert preporuka</h4>
-      <p>{{ perfectWine?.name }}</p>
-      <p>
-        Ovo vino je idealno za desert i ne kombinuje se sa slanim jelima.
-      </p>
-      <p>Preporuceni deserti uz ovo vino:</p>
-      <div class="dessert-grid">
-        <div class="dessert-item">🍫 Čokoladni kolači</div>
-        <div class="dessert-item">🍓 Voćne torte</div>
-        <div class="dessert-item">🍰 Cheesecake</div>
-        <div class="dessert-item">🍦 Sladoled</div>
+        <div class="wine-result__companions" *ngIf="!perfectWine?.isDessert && ingredientGroups.length">
+          <h3>SAVRŠENI PRATIOCI</h3>
+          <div class="wine-result__cards">
+            <article class="wine-result__card" *ngFor="let group of ingredientGroups">
+              <svg class="wine-result__icon" aria-hidden="true"><use [attr.href]="'assets/harmonia-ingredients.svg#' + group.icon"></use></svg>
+              <h4>{{ group.title }}</h4>
+              <ul><li *ngFor="let name of group.names">{{ name }}</li></ul>
+            </article>
+          </div>
+        </div>
+        <div class="wine-result__dessert" *ngIf="perfectWine?.isDessert">
+          <svg class="wine-result__icon" aria-hidden="true"><use href="assets/harmonia-ingredients.svg#dessert"></use></svg>
+          <h3>Posebno odabrano za slatke trenutke.</h3>
+          <p>Za trenutke kada želite da završite obrok uz nešto slatko i uživate u harmoniji voćnih aroma.</p>
+        </div>
+        <div class="wine-result__actions">
+          <a class="harmonia-button wine-result__button" *ngIf="!perfectWine?.isDessert" [routerLink]="['/recipesByWine']" [queryParams]="{ wine: perfectWine?.name }">ISTRAŽITE JELA UZ OVO VINO <span aria-hidden="true">→</span></a>
+          <button type="button" [class.harmonia-button]="perfectWine?.isDessert" [class.wine-result__button]="perfectWine?.isDessert" [class.wine-result__reset]="!perfectWine?.isDessert" (click)="resetAnswers()">Započnite novi upitnik</button>
+        </div>
       </div>
     </div>
-    
-  
-  </div>
+  </ng-container>
+  <ng-template #noWineResult>
+    <div class="wine-result__empty">
+      <p class="wine-result__eyebrow">ODABRANO SAMO ZA VAS</p>
+      <h1>Još nismo pronašli vašu <em>harmoniju.</em></h1>
+      <p>Pokušajte sa drugačijim odgovorima i otkrijte vino koje odgovara vašem ukusu.</p>
+      <button type="button" class="harmonia-button" (click)="resetAnswers()">Započnite novi upitnik</button>
+    </div>
+  </ng-template>
+</section>

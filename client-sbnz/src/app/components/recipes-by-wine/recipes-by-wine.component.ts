@@ -6,6 +6,7 @@ import { Recipe } from 'src/app/model/recipe';
 import { MatDialog } from '@angular/material/dialog';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-recipes-by-wine',
@@ -19,9 +20,14 @@ export class RecipesByWineComponent implements OnInit {
   searched = false;
   selectedWine: Wine | null = null;
   private searchId = 0;
-  constructor(private userService: UserService, private dialog: MatDialog) { }
+  constructor(private userService: UserService, private dialog: MatDialog, private route: ActivatedRoute) { }
 
   ngOnInit(): void {
+    const wineName = this.route.snapshot.queryParamMap.get('wine');
+    if (wineName?.trim()) {
+      this.wineName = wineName;
+      this.findRecipes();
+    }
   }
 
   findRecipes(){
