@@ -3,6 +3,7 @@
 @import "~bootstrap/dist/css/bootstrap.min.css";
 @import "./app/components/quiz-shared.css";
 @import "./app/components/wine-result.css";
+@import "./app/components/wine-ranking.css";
 
 :root {
   --harmonia-burgundy: #722F37;

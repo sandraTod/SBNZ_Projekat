@@ -21,3 +21,7 @@ export function getWinePresentation(name: string | null | undefined): WinePresen
   const key = (name ?? '').trim().toLowerCase();
   return WINE_PRESENTATIONS[key === 'suvignon blanc' ? 'sauvignon blanc' : key];
 }
+
+export function getWineDescriptionFirstSentence(description: string | undefined): string {
+  return description?.match(/^[^.!?]+[.!?]?/)?.[0] ?? '';
+}

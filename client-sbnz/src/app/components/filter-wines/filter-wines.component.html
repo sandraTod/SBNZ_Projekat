@@ -1,50 +1,55 @@
-<div class="filter-container">
-    <form  [formGroup]="filterForm" (ngSubmit)="filterWines()" class="filter-bar">
+<section class="wine-ranking wine-collection">
+  <header class="wine-ranking__header">
+    <p class="wine-ranking__eyebrow">SVET VINA NA DLANU</p>
+    <h1>Vinska <em>kolekcija.</em></h1>
+    <p>Istražite različite karaktere vina i otkrijte bogatstvo njihovih aroma i ukusa.</p>
+  </header>
 
-        <h4>Filtriranje vina </h4>
-
-        <input type="number" min="1900" formControlName="year" placeholder="Godina" />
-    
-        <select formControlName="wineSugar">
-        <option [ngValue]="null">Slatkoća</option>
-        <option *ngFor="let sugar of wineSugars"
-                [ngValue]="sugar">
-            {{ sugar }}
-        </option>
-        </select>
-    
+  <form class="wine-collection__form" [formGroup]="filterForm" (ngSubmit)="filterWines()">
+    <div class="wine-collection__filters">
+      <label>Boja vina
         <select formControlName="wineColor">
-        <option [ngValue]="null">Boja</option>
-        <option *ngFor="let color of wineColors"
-                [ngValue]="color">
-            {{ color }}
-        </option>
+          <option [ngValue]="null">Sve boje</option>
+          <option *ngFor="let color of wineColors" [ngValue]="color">{{ color === 'CRVENO' ? 'Crveno' : color === 'BELO' ? 'Belo' : color }}</option>
         </select>
-    
-        <button type="submit" [disabled] = "!hasAnyFilter()">Filtriraj</button>
-    </form>
-</div>    
-
-<div class="empty-state-card" *ngIf="searched && wineList.length === 0">
-    <h4>Nema rezultata 🍷</h4>
-    <p>
-      Za odabrane kriterijume nemamo vina koja odgovaraju.
-    </p>
-  </div>
-
-  <div *ngIf="wineList">
-    <div class="wine-cards-container" *ngIf=" !wineList[0]?.isDessert">
-      <div class="wine-card" *ngFor="let wine of wineList">
-        
-        <h3>{{ wine.name }}</h3>
-    
-        <p><b>Godina:</b> {{ wine.year }}</p>
-        <p><b>Boja:</b> {{ wine.wineColor }}</p>
-        <p><b>Tip:</b> {{ wine.wineSugar }}</p>
-    
-        <button [disabled]="isWineDisabled(wine)" (click)="moreDetails(wine)">
-          Detalji
-        </button>
-      </div>
+      </label>
+      <label>Slatkoća
+        <select formControlName="wineSugar">
+          <option [ngValue]="null">Sve slatkoće</option>
+          <option *ngFor="let sugar of wineSugars" [ngValue]="sugar">{{ sugar === 'SUVO' ? 'Suvo' : sugar === 'SLATKO' ? 'Slatko' : sugar }}</option>
+        </select>
+      </label>
+      <label>Godina
+        <select formControlName="year">
+          <option [ngValue]="null">Sve godine</option>
+          <option *ngFor="let year of wineYears" [ngValue]="year">{{ year }}</option>
+        </select>
+      </label>
     </div>
-  </div> 
+    <button type="submit" class="harmonia-button">ISTRAŽITE KOLEKCIJU</button>
+    <button type="button" class="wine-collection__reset" (click)="resetFilters()">Poništite filtere</button>
+  </form>
+
+  <p class="wine-collection__status" *ngIf="loading" role="status">Učitavanje kolekcije…</p>
+  <div class="wine-collection__status" *ngIf="loadError" role="alert">
+    <p>Kolekcija trenutno nije dostupna. Pokušajte ponovo.</p>
+  </div>
+  <div class="wine-ranking__empty wine-collection__empty" *ngIf="searched && !loading && !loadError && wineList.length === 0">
+    <h2>Nismo pronašli odgovarajuće vino.</h2>
+    <p>Prilagodite kriterijume pretrage i otkrijte druge karaktere naše vinske kolekcije.</p>
+    <button type="button" class="harmonia-button" (click)="resetFilters()">PONIŠTITE FILTERE</button>
+  </div>
+  <div class="wine-ranking__grid" *ngIf="!loading && !loadError && wineList.length">
+    <article class="wine-ranking__card" *ngFor="let wine of wineList">
+      <div class="wine-ranking__photo" *ngIf="getWinePresentation(wine.name) as presentation">
+        <img [src]="presentation.image" [alt]="wine.name">
+      </div>
+      <div class="wine-ranking__card-content">
+        <h2>{{ getWinePresentation(wine.name)?.displayName || wine.name }}</h2>
+        <p class="wine-ranking__characteristics">{{ getWineCharacteristics(wine).join(' · ') }}</p>
+        <p class="wine-ranking__description">{{ firstSentence(getWinePresentation(wine.name)?.description) }}</p>
+        <button type="button" class="wine-ranking__explore" (click)="moreDetails(wine)">ISTRAŽITE VINO <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+  </div>
+</section>

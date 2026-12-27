@@ -3,7 +3,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { Answers } from 'src/app/model/answers';
 import { Wine } from 'src/app/model/wine';
 import { UserService } from 'src/app/services/user.service';
-import { WineMoreDetailsComponent } from '../wine-more-details/wine-more-details.component';
+import { WinePresentationModalComponent } from '../wine-presentation-modal/wine-presentation-modal.component';
+import { getWineDescriptionFirstSentence, getWinePresentation } from '../../model/wine-presentation';
+import { getWineCharacteristics } from '../../model/wine-display';
 
 @Component({
   selector: 'app-find-wine-list',
@@ -18,6 +20,11 @@ export class FindWineListComponent implements OnInit {
   selectedKitchen: string = '';
   showStars: boolean = true;
   wineList : Wine[] | null = null;
+  readonly getWinePresentation = getWinePresentation;
+  readonly getWineCharacteristics = getWineCharacteristics;
+  readonly stars = [1, 2, 3, 4, 5];
+  maxScore: number | null = null;
+  private requestVersion = 0;
 
 
   
@@ -33,6 +40,10 @@ export class FindWineListComponent implements OnInit {
 
 
   resetAnswers(){
+
+    this.requestVersion++;
+    this.wineList = null;
+    this.maxScore = null;
 
     this.answers = {
       Q1: null,
@@ -71,19 +82,16 @@ export class FindWineListComponent implements OnInit {
 
   }
   moreDetails(wine: Wine){
+    this.dialog.open(WinePresentationModalComponent, {
+      width: '960px', maxWidth: '94vw', maxHeight: '90vh',
+      panelClass: 'wine-presentation-dialog', data: wine
+    });
+  }
 
-      var popup = this.dialog.open(WineMoreDetailsComponent,{
-  
-        width: '40%',
-        //height: '400px',
-        data:{
-          wine: wine,
-          showStars: this.showStars
-          
-        } 
-  
-      });
+  getStars(score: number | undefined): number { return Math.round((score || 0) / 20); }
 
+  firstSentence(description: string | undefined): string {
+    return getWineDescriptionFirstSentence(description);
   }
   
   
@@ -159,8 +167,12 @@ export class FindWineListComponent implements OnInit {
     
     console.log(this.answersBack);
 
+    const version = ++this.requestVersion;
     this.userService.wineRanking(this.answersBack).subscribe(wine => {
+      if (version !== this.requestVersion) { return; }
       this.wineList = wine;
+      const scores = wine.map(item => item.score).filter((score): score is number => typeof score === 'number' && Number.isFinite(score));
+      this.maxScore = scores.length ? Math.max(...scores) : null;
       console.log(this.wineList);
   
     });

@@ -24,39 +24,39 @@
     </div>
   </div>
 </section>
-<div class="form-container" *ngIf="wineList != null">
-    <div *ngIf="wineList">
-      <div class="wine-cards-container" *ngIf=" !wineList[0]?.isDessert">
-        <div class="wine-card" *ngFor="let wine of wineList">
-          
-          <h3>{{ wine.name }}</h3>
-      
-          <p><b>Godina:</b> {{ wine.year }}</p>
-          <p><b>Boja:</b> {{ wine.wineColor }}</p>
-          <p><b>Tip:</b> {{ wine.wineSugar }}</p>
-      
-          <button (click)="moreDetails(wine)">
-            Detalji
-          </button>
+<section class="wine-ranking" *ngIf="wineList as wines">
+  <ng-container *ngIf="wines.length; else emptyResult">
+    <header class="wine-ranking__header">
+      <p class="wine-ranking__eyebrow">PAŽLJIVO ODABRANO ZA VAS</p>
+      <h1>Vina po vašem <em>ukusu.</em></h1>
+      <p>Otkrijte selekciju vina koja najbolje odgovaraju vašim preferencijama.</p>
+    </header>
+    <div class="wine-ranking__grid" [class.wine-ranking__grid--single]="wines.length === 1">
+      <article class="wine-ranking__card" *ngFor="let wine of wines; let i = index" [class.wine-ranking__card--best]="maxScore !== null && wine.score === maxScore">
+        <div class="wine-ranking__photo" *ngIf="getWinePresentation(wine.name) as presentation">
+          <img [src]="presentation.image" [alt]="wine.name">
+          <span class="wine-ranking__badge" *ngIf="maxScore !== null && wine.score === maxScore">NAJBOLJI IZBOR</span>
         </div>
-      </div>
-    </div> 
-    
-    <div *ngIf="wineList">
-      <div class = "wine-card-single" *ngIf="wineList[0]?.isDessert">
-        <h4>🍰 Desert preporuka</h4>
-        <p>{{ wineList[0]?.name }}</p>
-        <p>
-          Ovo vino je idealno za desert i ne kombinuje se sa slanim jelima.
-        </p>
-        <p>Preporuceni deserti uz ovo vino:</p>
-        <div class="dessert-grid">
-          <div class="dessert-item">🍫 Čokoladni kolači</div>
-          <div class="dessert-item">🍓 Voćne torte</div>
-          <div class="dessert-item">🍰 Cheesecake</div>
-          <div class="dessert-item">🍦 Sladoled</div>
+        <div class="wine-ranking__card-content">
+          <p class="wine-ranking__number">{{ (i + 1).toString().padStart(2, '0') }} — PREPORUKA</p>
+          <h2>{{ getWinePresentation(wine.name)?.displayName || wine.name }}</h2>
+          <p class="wine-ranking__characteristics">{{ getWineCharacteristics(wine).join(' · ') }}</p>
+          <div class="wine-ranking__stars" [attr.aria-label]="'Nivo kompatibilnosti: ' + getStars(wine.score) + ' od 5'">
+            <span *ngFor="let star of stars" aria-hidden="true">{{ star <= getStars(wine.score) ? '★' : '☆' }}</span>
+          </div>
+          <p class="wine-ranking__description">{{ firstSentence(getWinePresentation(wine.name)?.description) }}</p>
+          <button type="button" class="wine-ranking__explore" (click)="moreDetails(wine)">ISTRAŽITE VINO <span aria-hidden="true">→</span></button>
         </div>
-      </div>
-    </div>  
-  
-  </div>
+      </article>
+    </div>
+    <div class="wine-ranking__restart"><button type="button" (click)="resetAnswers()">Započnite novi upitnik</button></div>
+  </ng-container>
+  <ng-template #emptyResult>
+    <div class="wine-ranking__empty">
+      <p class="wine-ranking__eyebrow">PAŽLJIVO ODABRANO ZA VAS</p>
+      <h1>Još nismo pronašli vašu <em>harmoniju.</em></h1>
+      <p>Pokušajte sa drugačijim odgovorima i otkrijte vina koja odgovaraju vašem ukusu.</p>
+      <button type="button" class="harmonia-button" (click)="resetAnswers()">Započnite novi upitnik</button>
+    </div>
+  </ng-template>
+</section>

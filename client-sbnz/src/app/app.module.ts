@@ -36,6 +36,7 @@ import { FilterWinesComponent } from './components/filter-wines/filter-wines.com
 import { WineMoreDetailsComponent } from './components/wine-more-details/wine-more-details.component';
 import { RecipeModalComponent } from './components/recipe-modal/recipe-modal.component';
 import { HomeComponent } from './components/home/home.component';
+import { WinePresentationModalComponent } from './components/wine-presentation-modal/wine-presentation-modal.component';
 
 @NgModule({
   declarations: [
@@ -65,6 +66,7 @@ import { HomeComponent } from './components/home/home.component';
     RecipesByWineComponent,
     FilterWinesComponent,
     WineMoreDetailsComponent,
+    WinePresentationModalComponent,
     RecipeModalComponent
   ],
   imports: [

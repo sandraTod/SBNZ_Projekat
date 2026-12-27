@@ -1,0 +1,35 @@
+<div class="wine-modal">
+  <button type="button" class="wine-modal__close" aria-label="Zatvori detalje vina" (click)="dialogRef.close()">×</button>
+  <div class="wine-modal__top">
+    <figure class="wine-modal__image" *ngIf="presentation && !imageUnavailable">
+      <img [src]="presentation.image" [alt]="wine.name" (error)="imageUnavailable = true">
+      <figcaption>Ilustrativna fotografija</figcaption>
+    </figure>
+    <div>
+      <p class="wine-modal__eyebrow">UPOZNAJTE KARAKTER VINA</p>
+      <h2>{{ presentation?.displayName || wine.name }}</h2>
+      <p class="wine-modal__characteristics" *ngIf="characteristics.length">{{ characteristics.join(' · ') }}</p>
+      <p class="wine-modal__description" *ngIf="presentation">{{ presentation.description }}</p>
+    </div>
+  </div>
+  <p class="wine-modal__description" *ngIf="ingredientsLoading">Učitavanje sastojaka…</p>
+  <p class="wine-modal__description" *ngIf="ingredientsUnavailable">Podaci o sastojcima trenutno nisu dostupni.</p>
+  <div class="wine-modal__companions" *ngIf="!wine.isDessert && ingredientGroups.length">
+    <h3>SAVRŠENI PRATIOCI</h3>
+    <div class="wine-modal__groups">
+      <article class="wine-modal__group" *ngFor="let group of ingredientGroups">
+        <svg aria-hidden="true"><use [attr.href]="'assets/harmonia-ingredients.svg#' + group.icon"></use></svg>
+        <h4>{{ group.title }}</h4>
+        <ul><li *ngFor="let name of group.names">{{ name }}</li></ul>
+      </article>
+    </div>
+  </div>
+  <div class="wine-modal__dessert" *ngIf="wine.isDessert">
+    <svg aria-hidden="true"><use href="assets/harmonia-ingredients.svg#dessert"></use></svg>
+    <h3>Posebno odabrano za slatke trenutke.</h3>
+    <p>Za trenutke kada želite da završite obrok uz nešto slatko i uživate u harmoniji voćnih aroma.</p>
+  </div>
+  <div class="wine-modal__actions" *ngIf="!wine.isDessert">
+    <a class="harmonia-button" [routerLink]="['/recipesByWine']" [queryParams]="{ wine: wine.name }" (click)="dialogRef.close()">ISTRAŽITE JELA UZ OVO VINO <span aria-hidden="true">→</span></a>
+  </div>
+</div>
