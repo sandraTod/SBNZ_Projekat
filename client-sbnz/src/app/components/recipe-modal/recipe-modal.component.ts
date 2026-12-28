@@ -1,8 +1,8 @@
-import { RecipesByWineComponent } from './../recipes-by-wine/recipes-by-wine.component';
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Recipe } from 'src/app/model/recipe';
 import { Wine } from 'src/app/model/wine';
+import { getRecipeOriginalName, getRecipePresentation, getRecipeStars } from '../../model/recipe-presentation';
 
 @Component({
   selector: 'app-recipe-modal',
@@ -14,7 +14,11 @@ export class RecipeModalComponent implements OnInit {
   recipe!: Recipe;
   wine: Wine | null = null;
   isRecommendation = false;
-  constructor(@Inject(MAT_DIALOG_DATA) private data: any,  private ref: MatDialogRef<RecipesByWineComponent>) { }
+  imageUnavailable = false;
+  readonly stars = [1, 2, 3, 4, 5];
+  readonly getRecipeOriginalName = getRecipeOriginalName;
+  readonly getRecipePresentation = getRecipePresentation;
+  constructor(@Inject(MAT_DIALOG_DATA) private data: any, public ref: MatDialogRef<RecipeModalComponent>) { }
 
   ngOnInit(): void {
     this.recipe = this.data.recipe;
@@ -23,8 +27,7 @@ export class RecipeModalComponent implements OnInit {
   }
 
   getStars(totalScore: number | null | undefined): number {
-    if (totalScore == null || !Number.isFinite(totalScore)) { return 0; }
-    return Math.max(1, Math.min(5, Math.round((totalScore / 115) * 5)));
+    return getRecipeStars(totalScore);
   }
 
   dishIntensityLabel(value: Recipe['dishIntensity']): string {

@@ -1,34 +1,50 @@
-<div class="filter-container">
-  <div class="filter-bar">
+<main class="recipe-page">
+  <section class="recipe-search" aria-labelledby="recipe-search-title">
+    <div class="recipe-search__content">
+      <p class="recipe-search__eyebrow">UMETNOST SAVRŠENOG SPOJA</p>
+      <h1 id="recipe-search-title">Jela koja prate <em>vaše vino.</em></h1>
+      <p>Otkrijte jela koja ističu karakter vašeg odabranog vina.</p>
+      <form class="recipe-search__form" (ngSubmit)="findRecipes()">
+        <label class="recipe-search__label" for="recipe-wine">Odaberite vino</label>
+        <select id="recipe-wine" name="wine" [(ngModel)]="wineName" (ngModelChange)="onWineChange()" [disabled]="loadingWines || wineLoadError">
+          <option value="">Odaberite vino</option>
+          <option *ngIf="wineLoadError && wineName" [value]="wineName">{{ wineName }}</option>
+          <option *ngFor="let wine of wines" [value]="wine.name">{{ getWinePresentation(wine.name)?.displayName || wine.name }}</option>
+        </select>
+        <button type="submit" class="harmonia-button" [disabled]="!wineName || searching">PRONAĐITE JELA</button>
+      </form>
+      <p class="recipe-search__status" *ngIf="loadingWines" role="status">Učitavanje vina…</p>
+      <div class="recipe-search__status" *ngIf="wineLoadError" role="alert">Vina trenutno nisu dostupna. <button type="button" (click)="loadWines()">Pokušajte ponovo</button></div>
+    </div>
+  </section>
 
-    <input type="text" placeholder="Naziv vina" [(ngModel)]="wineName" (input) = "searched = false"/>
-    <button (click)="findRecipes()" [disabled]="!wineName">
-      Pronađi recepte
-    </button>
-  </div>
-</div>
-
-<div class="empty-state-card" *ngIf="searched && recipes.length === 0">
-  <h4>Nema rezultata 🍷</h4>
-  <p>
-    Za izabrano vino trenutno nemamo recepte koji se slažu uz njega.
-  </p>
-</div>
-
-<div class="recipes-container" *ngIf="recipes?.length">
-
-  <div class="recipe-card" *ngFor="let recipe of recipes">
-
-    <h3>{{ recipe.name }}</h3>
-
-    <p class="recipe-desc">
-      {{ recipe.description }}
-    </p>
-
-    <button (click)="openRecipeDetails(recipe)">
-      Detalji
-    </button>
-
-  </div>
-
-</div>
+  <section class="recipe-results" *ngIf="searched || searching || searchError" aria-live="polite">
+    <p class="recipe-results__status" *ngIf="searching">Tražimo jela za vaše vino…</p>
+    <p class="recipe-results__status" *ngIf="searchError">Preporuke trenutno nisu dostupne. Pokušajte ponovo.</p>
+    <ng-container *ngIf="searched">
+      <header class="recipe-results__header" *ngIf="recipes.length">
+        <p class="wine-ranking__eyebrow">{{ getWinePresentation(searchedWineName)?.displayName || searchedWineName }}</p>
+        <h2>Savršeni pratioci vašeg <em>vina.</em></h2>
+      </header>
+      <p class="recipe-results__status" *ngIf="!recipes.length">Nismo pronašli odgovarajuća jela za odabrano vino.</p>
+      <div class="wine-ranking__grid" *ngIf="recipes.length">
+        <article class="wine-ranking__card" *ngFor="let recipe of recipes; let i = index" [class.wine-ranking__card--best]="maxScore !== null && recipe.totalScore === maxScore">
+          <div class="wine-ranking__photo recipe-card__photo" *ngIf="getRecipePresentation(recipe.name) as presentation">
+            <img [src]="presentation.image" [alt]="getRecipeOriginalName(recipe.name)">
+            <span class="wine-ranking__badge" *ngIf="maxScore !== null && recipe.totalScore === maxScore">NAJBOLJI IZBOR</span>
+          </div>
+          <div class="wine-ranking__card-content">
+            <p class="wine-ranking__number">{{ (i + 1).toString().padStart(2, '0') }} — PREPORUKA</p>
+            <h2>{{ getRecipeOriginalName(recipe.name) }}</h2>
+            <p class="recipe-card__serbian" *ngIf="getRecipePresentation(recipe.name) as presentation">{{ presentation.serbianName }}</p>
+            <div class="wine-ranking__stars" [attr.aria-label]="'Nivo kompatibilnosti: ' + getStars(recipe.totalScore) + ' od 5'">
+              <span *ngFor="let star of stars" aria-hidden="true">{{ star <= getStars(recipe.totalScore) ? '★' : '☆' }}</span>
+            </div>
+            <p class="wine-ranking__description">{{ recipe.description }}</p>
+            <button type="button" class="wine-ranking__explore" (click)="openRecipeDetails(recipe)">ISTRAŽITE JELO <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+      </div>
+    </ng-container>
+  </section>
+</main>

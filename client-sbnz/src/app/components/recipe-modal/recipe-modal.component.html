@@ -1,46 +1,53 @@
 <div class="recipe-modal">
-
-
-    <h2 class="title">{{ recipe.name }}</h2>
-
-    <div class="score">
-      <span *ngFor="let star of [1,2,3,4,5]; let i = index">
-        {{ i < getStars(recipe.totalScore) ? '⭐' : '☆' }}
-      </span>
-      <div class="score-label">
-        Nivo kompatibilnosti sa vinom
+  <button type="button" class="recipe-modal__close" aria-label="Zatvori detalje jela" (click)="ref.close()">×</button>
+  <div class="recipe-modal__top">
+    <figure class="recipe-modal__image" *ngIf="getRecipePresentation(recipe.name) as presentation">
+      <ng-container *ngIf="!imageUnavailable">
+        <img [src]="presentation.image" [alt]="getRecipeOriginalName(recipe.name)" (error)="imageUnavailable = true">
+        <figcaption>Ilustrativna fotografija</figcaption>
+      </ng-container>
+    </figure>
+    <div class="recipe-modal__intro">
+      <p class="recipe-modal__eyebrow">ODABRANO ZA VAŠE VINO</p>
+      <h2>{{ getRecipeOriginalName(recipe.name) }}</h2>
+      <p class="recipe-modal__serbian" *ngIf="getRecipePresentation(recipe.name) as presentation">{{ presentation.serbianName }}</p>
+      <div class="recipe-modal__stars" [attr.aria-label]="'Nivo kompatibilnosti: ' + getStars(recipe.totalScore) + ' od 5'">
+        <span *ngFor="let star of stars" aria-hidden="true">{{ star <= getStars(recipe.totalScore) ? '★' : '☆' }}</span>
       </div>
+      <p class="recipe-modal__description">{{ recipe.description }}</p>
     </div>
-  
-    <div class="section">
-      <h3>🥩 Meso</h3>
-      <p>{{ recipe.meat?.name ?? 'Nije dostupno' }}</p>
-    </div>
-
-    <div class="section" *ngIf="isRecommendation">
-      <h3>Zašto preporučujemo ovo jelo?</h3>
-      <p>Kompatibilnost sastojaka: {{ recipe.score != null ? recipe.score + ' / 100' : 'Nije dostupno' }}</p>
-      <p>Konačni intenzitet jela: {{ dishIntensityLabel(recipe.dishIntensity) }}</p>
-      <p>Punoća odabranog vina: {{ wineBodyLabel(wine?.wineBody) }}</p>
-      <p>Korekcija intenziteta: {{ recipe.intensityAdjustment != null ? (recipe.intensityAdjustment > 0 ? '+' : '') + recipe.intensityAdjustment : 'Nije dostupno' }}</p>
-      <p>Konačno bodovanje: {{ recipe.totalScore != null ? recipe.totalScore + ' / 115' : 'Nije dostupno' }}</p>
-      <p>{{ adjustmentExplanation(recipe.intensityAdjustment) }}</p>
-    </div>
-
-  
-    <div class="section">
-      <h3>🥣 Sos</h3>
-      <p>{{ recipe.sauce?.name ?? 'Bez sosa' }}</p>
-    </div>
-
-    <div class="section">
-        <h3>🧂 Zacini</h3>
-        <li class = "spice-list" *ngFor="let spice of recipe.spices">
-            <ul>
-                {{ spice.name}}
-            </ul>
-        </li>
-    </div>
-  
   </div>
-  
+
+  <section class="recipe-modal__ingredients" aria-label="Sastojci jela">
+    <article class="recipe-modal__ingredient">
+      <svg aria-hidden="true"><use href="assets/harmonia-ingredients.svg#meat"></use></svg>
+      <h3>Meso</h3><p>{{ recipe.meat?.name ?? 'Nije dostupno' }}</p>
+    </article>
+    <article class="recipe-modal__ingredient">
+      <svg aria-hidden="true"><use href="assets/harmonia-ingredients.svg#sauce"></use></svg>
+      <h3>Sos</h3><p>{{ recipe.sauce?.name ?? 'Bez sosa' }}</p>
+    </article>
+    <article class="recipe-modal__ingredient">
+      <svg aria-hidden="true"><use href="assets/harmonia-ingredients.svg#spice"></use></svg>
+      <h3>Začini</h3>
+      <ul *ngIf="recipe.spices?.length; else noSpices"><li *ngFor="let spice of recipe.spices">{{ spice.name }}</li></ul>
+      <ng-template #noSpices><p>Nije dostupno</p></ng-template>
+    </article>
+  </section>
+
+  <section class="recipe-modal__explanation" *ngIf="isRecommendation">
+    <h3>Zašto preporučujemo ovo jelo?</h3>
+    <div class="recipe-modal__intensity">
+      <div><span>Konačni intenzitet jela</span><strong>{{ dishIntensityLabel(recipe.dishIntensity) }}</strong></div>
+      <div><span>Punoća odabranog vina</span><strong>{{ wineBodyLabel(wine?.wineBody) }}</strong></div>
+    </div>
+    <div class="recipe-modal__equation" aria-label="Kompatibilnost sastojaka, korekcija intenziteta i konačno bodovanje">
+      <div><span>Kompatibilnost sastojaka</span><strong>{{ recipe.score != null ? recipe.score : '—' }}</strong><small>od 100 bodova</small></div>
+      <b>{{ recipe.intensityAdjustment == null ? '?' : recipe.intensityAdjustment < 0 ? '−' : '+' }}</b>
+      <div><span>Korekcija intenziteta</span><strong [class.recipe-modal__positive]="recipe.intensityAdjustment != null && recipe.intensityAdjustment > 0" [class.recipe-modal__negative]="recipe.intensityAdjustment != null && recipe.intensityAdjustment < 0">{{ recipe.intensityAdjustment != null ? (recipe.intensityAdjustment < 0 ? -recipe.intensityAdjustment : recipe.intensityAdjustment) : '—' }}</strong><small>{{ recipe.intensityAdjustment == null ? 'Nije dostupno' : recipe.intensityAdjustment > 0 ? 'dodatnih bodova' : recipe.intensityAdjustment < 0 ? 'oduzetih bodova' : 'bez promene' }}</small></div>
+      <b>=</b>
+      <div class="recipe-modal__total"><span>Konačno bodovanje</span><strong>{{ recipe.totalScore != null ? recipe.totalScore : '—' }}</strong><small>od 115 bodova</small></div>
+    </div>
+    <p class="recipe-modal__explanation-text">{{ adjustmentExplanation(recipe.intensityAdjustment) }}</p>
+  </section>
+</div>

@@ -1,63 +1,38 @@
-.recipe-modal {
-    padding: 24px;
-    font-family: 'Segoe UI', sans-serif;
-  }
- 
- 
-  
-  .title {
-    text-align: center;
-    font-size: 26px;
-    color: #6b1d1d;
-    margin-bottom: 8px;
-  }
-  
-  .score {
-    text-align: center;
-    font-size: 22px;
-    margin-bottom: 20px;
-    color: #6b1d1d;
-  }
-
-  .score-label {
-    font-size: 12px;
-    color: #777;
-    margin-top: 4px;
-  }
-  
-  .section {
-    background: #f9f4f4;
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
-  }
-  
-  .section h3 {
-    margin: 0 0 6px 0;
-    color: #6b1d1d;
-  }
-  
-  
-  .section p {
-    margin: 0;
-    color: #333;
-  }
-  .spice-list {
-    padding-left: 0;
-    margin: 0;
-    list-style: none;
-  }
-  
-  .spice-list li {
-    background: white;
-    margin-bottom: 6px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 14px;
-    color: #444;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-  }
-
- 
-
-
+.recipe-modal { position: relative; padding: clamp(1.5rem, 4vw, 3rem); color: #292524; font-family: var(--harmonia-font-body); }
+.recipe-modal__close { position: absolute; top: .5rem; right: .9rem; border: 0; background: transparent; color: #722f37; font-size: 2rem; line-height: 1; cursor: pointer; }
+.recipe-modal__close:focus-visible { outline: 2px solid #722f37; outline-offset: 3px; }
+.recipe-modal__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.recipe-modal__image { margin: 0; }
+.recipe-modal__image img { display: block; width: 100%; height: auto; }
+.recipe-modal__image figcaption { color: #746d66; font-size: .68rem; line-height: 1.5; margin-top: .4rem; }
+.recipe-modal__intro { min-width: 0; }
+.recipe-modal__eyebrow { color: #a68753; font-size: .7rem; font-weight: 500; letter-spacing: .19em; margin: 0 0 .8rem; }
+.recipe-modal__intro h2 { color: #481c26; font-family: var(--harmonia-font-display); font-size: clamp(2.5rem, 3.5vw, 3.75rem); font-weight: 500; line-height: 1.05; overflow-wrap: anywhere; margin: 0 0 .65rem; }
+.recipe-modal__serbian { color: #722f37; margin: 0 0 .6rem; }
+.recipe-modal__stars { color: #b69a65; font-size: 1.15rem; letter-spacing: .12em; }
+.recipe-modal__description { font-size: .9rem; line-height: 1.7; margin: .9rem 0 0; }
+.recipe-modal__ingredients { border-top: 1px solid #d8c9ae; margin-top: 2rem; padding-top: 1.4rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.recipe-modal__ingredient { border: 1px solid #d8c9ae; padding: .8rem .65rem; min-width: 0; text-align: center; transition: transform 250ms ease; }
+.recipe-modal__ingredient:hover { transform: translateY(-5px); }
+.recipe-modal__ingredient svg { width: 28px; height: 28px; color: #b69a65; }
+.recipe-modal__ingredient h3 { color: #481c26; font-family: var(--harmonia-font-display); font-size: 1.35rem; font-weight: 500; margin: .35rem 0 .5rem; }
+.recipe-modal__ingredient p, .recipe-modal__ingredient ul { list-style: none; padding: 0; margin: 0; font-size: .78rem; line-height: 1.4; overflow-wrap: anywhere; }
+.recipe-modal__explanation { border-top: 1px solid #d8c9ae; margin-top: 2rem; padding-top: 1.5rem; }
+.recipe-modal__explanation h3 { color: #481c26; font-family: var(--harmonia-font-display); font-size: 1.9rem; text-align: center; font-weight: 500; margin: 0 0 1.4rem; }
+.recipe-modal__intensity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-bottom: 1.4rem; text-align: center; }
+.recipe-modal__intensity div { border: 1px solid #d8c9ae; padding: .85rem .5rem; display: flex; flex-direction: column; gap: .25rem; transition: transform 250ms ease; }
+.recipe-modal__intensity div:hover { transform: translateY(-5px); }
+.recipe-modal__intensity span { font-size: .8rem; }
+.recipe-modal__intensity strong { color: #722f37; font: 500 1.6rem/1.1 var(--harmonia-font-display); }
+.recipe-modal__equation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: .6rem; text-align: center; }
+.recipe-modal__equation div { display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0; padding: .8rem .35rem; }
+.recipe-modal__equation span { min-height: 2.4rem; font-size: .85rem; line-height: 1.35; }
+.recipe-modal__equation strong { color: #481c26; font-family: var(--harmonia-font-display); font-size: 2.6rem; font-weight: 500; line-height: 1; }
+.recipe-modal__equation small { color: #746d66; font-size: .75rem; margin-top: .4rem; }
+.recipe-modal__equation b { align-self: center; color: #b69a65; font-size: 1.5rem; font-weight: 400; }
+.recipe-modal__equation .recipe-modal__positive { color: #b69a65; }
+.recipe-modal__equation .recipe-modal__negative { color: #722f37; }
+.recipe-modal__equation .recipe-modal__total { background: #722f37; color: #fff; }
+.recipe-modal__total strong, .recipe-modal__total small { color: #fff; }
+.recipe-modal__explanation-text { border-top: 1px solid #d8c9ae; padding-top: 1.2rem; margin: 1.4rem auto 0; max-width: 620px; font-size: .87rem; line-height: 1.7; text-align: center; }
+@media (max-width: 600px) { .recipe-modal__top { grid-template-columns: minmax(0, 1fr); } .recipe-modal__ingredients { grid-template-columns: minmax(0, 1fr); } .recipe-modal__equation { gap: .2rem; } .recipe-modal__equation span { min-height: 3rem; font-size: .7rem; } .recipe-modal__equation strong { font-size: 2.2rem; } .recipe-modal__equation small { font-size: .65rem; } }

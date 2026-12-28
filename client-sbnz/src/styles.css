@@ -5,6 +5,8 @@
 @import "./app/components/wine-result.css";
 @import "./app/components/wine-ranking.css";
 
+.recipe-presentation-dialog .mat-dialog-container { padding: 0; border: 1px solid #d8c9ae; border-radius: 0; background: #f3ede3; }
+
 :root {
   --harmonia-burgundy: #722F37;
   --harmonia-deep-burgundy: #481C26;
