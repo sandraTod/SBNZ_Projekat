@@ -1,29 +1,26 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { MatDialogRef , MAT_DIALOG_DATA} from '@angular/material/dialog';
-import { Sauce } from 'src/app/model/sauce';
-import { SauceService } from 'src/app/services/sauce.service';
-import { SauceComponent } from '../sauce/sauce.component';
+import { Component } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
+import { Inject } from '@angular/core';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { Sauce } from '../../model/sauce';
+import { SauceService } from '../../services/sauce.service';
+import { EntityFormState } from '../entity-form-state';
 
-@Component({
-  selector: 'app-sauce-details',
-  templateUrl: './sauce-details.component.html',
-  styleUrls: ['./sauce-details.component.css']
-})
-export class SauceDetailsComponent implements OnInit {
-
-  sauce!: Sauce;
-  
-  constructor(@Inject(MAT_DIALOG_DATA) private data: any,  private ref: MatDialogRef<SauceComponent>, 
-  private sauceService: SauceService) { }
-
-  ngOnInit(): void {
-    this.sauce = this.data.sauce;
+@Component({ selector: 'app-sauce-details', templateUrl: '../entity-form.html' })
+export class SauceDetailsComponent extends EntityFormState {
+  constructor(@Inject(MAT_DIALOG_DATA) data: { sauce: Sauce }, public ref: MatDialogRef<SauceDetailsComponent>, private service: SauceService) {
+    super();
+    this.title = 'Izmena sosa';
+    this.isMeat = false;
+    this.entity = { ...data.sauce };
   }
-
-
-  updateSauce(){
-    this.sauceService.updateSauce(this.sauce).subscribe(data => {console.log(data)})
-    this.ref.close();
+  save(): void {
+    if (this.saving || (this.isMeat && !this.entity.intensity)) { return; }
+    this.saving = true; this.errorText = '';
+    this.service.updateSauce(this.entity).subscribe({
+      next: () => this.ref.close(true),
+      error: () => { this.saving = false; this.errorText = 'Čuvanje nije uspelo. Pokušajte ponovo.'; }
+    });
   }
-
 }
+

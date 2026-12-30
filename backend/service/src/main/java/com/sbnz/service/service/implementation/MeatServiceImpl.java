@@ -40,6 +40,7 @@ public class MeatServiceImpl implements MeatService {
 		Meat old = meatRepository.getReferenceById(toUpdate.getId());
 		old.setName(toUpdate.getName());
 		old.setNationalCuisine(toUpdate.getNationalCuisine());
+		old.setIntensity(toUpdate.getIntensity());
 		return meatRepository.save(old);
 	}
 

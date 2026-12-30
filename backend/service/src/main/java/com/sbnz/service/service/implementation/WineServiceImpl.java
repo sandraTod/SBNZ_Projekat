@@ -33,6 +33,7 @@ public class WineServiceImpl implements WineService{
 		old.setYear(toUpdate.getYear());
 		old.setWineColor(toUpdate.getWineColor());
 		old.setWineSugar(toUpdate.getWineSugar());
+		old.setWineBody(toUpdate.getWineBody());
 		old.setSpiceList(toUpdate.getSpiceList());
 		old.setSauceList(toUpdate.getSauceList());
 		old.setMeatList(toUpdate.getMeatList());

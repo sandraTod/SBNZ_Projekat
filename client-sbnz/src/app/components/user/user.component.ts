@@ -1,70 +1,45 @@
-import { MatDialog } from '@angular/material/dialog';
-import { UserService } from './../../services/user.service';
 import { Component, OnInit } from '@angular/core';
-import { User } from 'src/app/model/user';
-import { DeleteEntityComponent } from '../delete-entity/delete-entity.component';
+import { MatDialog } from '@angular/material/dialog';
+import { User } from '../../model/user';
+import { UserService } from '../../services/user.service';
 import { AddUserComponent } from '../add-user/add-user.component';
 import { UserDetailsComponent } from '../user-details/user-details.component';
+import { DeleteEntityComponent } from '../delete-entity/delete-entity.component';
 
-@Component({
-  selector: 'app-user',
-  templateUrl: './user.component.html',
-  styleUrls: ['./user.component.css']
-})
+@Component({ selector: 'app-user', templateUrl: './user.component.html', styleUrls: ['./user.component.css'] })
 export class UserComponent implements OnInit {
-
   listOfUsers!: User[];
+  deleteError = '';
 
-  constructor(private userService: UserService, private dialog: MatDialog) { }
+  constructor(private userService: UserService, private dialog: MatDialog) {}
+  ngOnInit(): void { this.refresh(); }
 
-  ngOnInit(): void {
+  private refresh(): void { this.userService.getAllUsers().subscribe(data => { this.listOfUsers = data; }); }
 
-    this.userService.getAllUsers().subscribe(data => {this.listOfUsers = data});
+  addUser(): void {
+    this.dialog.open(AddUserComponent, {
+      width: '720px', maxWidth: '94vw', maxHeight: '90vh', panelClass: 'admin-dialog-panel'
+    }).afterClosed().subscribe(saved => { if (saved) { this.refresh(); } });
   }
 
-  addUser(){
-    var popup = this.dialog.open(AddUserComponent,{
-
-      width: '50%',
-      height: '500px',
-
-    });
-    popup.afterClosed().subscribe(newUser =>{
-
-       this.userService.getAllUsers().subscribe(data => {this.listOfUsers = data});
-
-    });
+  userDetails(item: User): void {
+    this.dialog.open(UserDetailsComponent, {
+      width: '720px', maxWidth: '94vw', maxHeight: '90vh', panelClass: 'admin-dialog-panel', data: { user: item }
+    }).afterClosed().subscribe(saved => { if (saved) { this.refresh(); } });
   }
 
-  userDetails(user:User){
-    var popup = this.dialog.open(UserDetailsComponent,{
-
-      width: '50%',
-      height: '500px',
-      data:{
-        user: user
-      } 
-
-    });
-
-  }
-
-  deletePopup(id:any){
-
-    var deletePopup = this.dialog.open(DeleteEntityComponent,{
-      width: '28%',
-      height: '180px',
-
-    });
-    deletePopup.afterClosed().subscribe(item =>{ 
-      if(item == true){
-        this.userService.deleteUser(id).subscribe();
-
-        const index = this.listOfUsers.findIndex(i => i.id == id);
-        this.listOfUsers.splice(index, 1);
-      }
-
+  deletePopup(id: any, name: string): void {
+    this.deleteError = '';
+    this.dialog.open(DeleteEntityComponent, {
+      width: '460px', maxWidth: '94vw', maxHeight: '90vh', panelClass: 'admin-dialog-panel',
+      data: { title: 'Brisanje korisnika', name: name || 'korisnika' }
+    }).afterClosed().subscribe(confirmed => {
+      if (!confirmed) { return; }
+      this.userService.deleteUser(id).subscribe({
+        next: () => this.refresh(),
+        error: () => { this.deleteError = 'Brisanje nije uspelo. Proverite veze sa drugim podacima i pokušajte ponovo.'; }
+      });
     });
   }
-
 }
+

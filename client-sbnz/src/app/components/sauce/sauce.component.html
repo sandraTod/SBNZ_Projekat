@@ -1,16 +1,17 @@
-
-<div class="container p-0 m-0" >
-    <div class = "col d-flex align-items-center" style="margin-top: 30px;">   
-        <h3 class= "d-inline">Sosevi:</h3>
-        <button class="btn btn-success btn-m d-inline " id="btn-add" (click) = "addSauce()">  Dodaj  </button>
-    </div>    
-    <table class="table table-dark table-hover vw-100 vh-50 mytable ">   
-        <tbody>
-        <tr *ngFor= "let s of listOfSauces">
-            <td>{{s.name}}</td>
-            <td class="text-end " ><button class="btn btn-warning btn-sm " (click) = "sauceDetails(s)" >Detalji</button></td>
-            <td><button class="btn btn-danger btn-sm" (click)=" deletePopup(s.id)">Obrisi</button></td>
-        </tr>
-        </tbody>
-    </table>  
-</div>
+<main class="admin-page">
+  <header class="admin-page__header">
+    <div><p class="admin-page__eyebrow">UPRAVLJANJE BAZOM ZNANJA</p><h1>Sosovi</h1><p class="admin-page__description">Pregled i upravljanje sosovima.</p></div>
+    <button type="button" class="harmonia-button admin-page__add" (click)="addSauce()"><span aria-hidden="true">+</span> Dodaj sos</button>
+  </header>
+  <p *ngIf="deleteError" class="admin-dialog__error" role="alert">{{ deleteError }}</p>
+  <section class="admin-list" aria-labelledby="admin-sauce-list">
+    <div class="admin-list__heading"><h2 id="admin-sauce-list">Sosovi</h2><span class="admin-list__count">{{ listOfSauces?.length ?? '—' }}</span></div>
+    <div class="admin-list__scroll"><table class="admin-table">
+      <thead><tr><th scope="col">Naziv</th><th scope="col">Kuhinja</th><th scope="col">Akcije</th></tr></thead>
+      <tbody><tr *ngFor="let sauce of listOfSauces">
+        <td class="admin-table__name">{{ sauce.name }}</td><td>{{ sauce.nationalCuisine | adminLabel }}</td>
+        <td><div class="admin-table__actions"><button type="button" class="admin-action" title="Detalji" [attr.aria-label]="'Detalji: ' + sauce.name" (click)="sauceDetails(sauce)"><svg aria-hidden="true"><use href="assets/harmonia-admin-actions.svg#view"></use></svg></button><button type="button" class="admin-action" title="Obriši" [attr.aria-label]="'Obriši: ' + sauce.name" (click)="deletePopup(sauce.id, sauce.name)"><svg aria-hidden="true"><use href="assets/harmonia-admin-actions.svg#delete"></use></svg></button></div></td>
+      </tr></tbody>
+    </table></div>
+  </section>
+</main>

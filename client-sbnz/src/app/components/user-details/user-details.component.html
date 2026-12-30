@@ -1,60 +1,24 @@
-<form class="row gx-3 align-items-center" method="post" action=""  #detailsUserForm ="ngForm">
-    <div class="form-group">
-
-        <label for="username" class="col-sm-2 col-form-label"><b>Email:</b></label>
-        <div class=" input-container form-group col-sm-10 ">
-          <input type="email" class="form-control"  id = "username" name ="username" #username = "ngModel" [(ngModel)]="user.username" readonly>
-        </div>
-
-
-        <label for="password" class="col-sm-3 col-form-label"><b>Promeni password:</b></label>
-        <div class=" input-container form-group col-sm-10 ">
-          <input type="password" class="form-control"  id = "password" name ="password" #password = "ngModel"  [(ngModel)]="newPass" (input)="comparePass()" >
-          <div [hidden]="password.valid || password.pristine" class="alert alert-danger" > Obavezno polje</div>
-        </div>
-
-        <label for="password" class="col-sm-5 col-form-label"><b> Potvrdi Password:</b></label>
-        <div class=" input-container form-group col-sm-10 ">
-          <input type="password" class="form-control"  id = "repeatPass" name ="repeatPass" #pass = "ngModel"  (input)="comparePass()" [(ngModel)]="repeatPass" >
-          <div [hidden]="isSame || pass.pristine" class="alert alert-danger"> Password and Confirm Password must match</div>
-        </div>
-
-        <label for="userName" class="col-sm-2 col-form-label"><b>Ime:</b></label>
-        <div class=" input-container form-group col-sm-10 ">
-          <input type="text" class="form-control"  id = "userName" name ="userName" #name = "ngModel" [(ngModel)]="user.name" required>
-          <div [hidden]="name.valid || name.pristine" class="alert alert-danger" > Obavezno polje</div>
-        </div>
-        
-        <label for="userName" class="col-sm-2 col-form-label"><b>Prezime:</b></label>
-        <div class=" input-container form-group col-sm-10 ">
-          <input type="text" class="form-control"  id = "lastname" name ="lastname" #lastname = "ngModel" [(ngModel)]="user.lastname" required>
-          <div [hidden]="lastname.valid || lastname.pristine" class="alert alert-danger" > Obavezno polje</div>
-        </div>  
-
-        <label for="userAddress" class="col-sm-2 col-form-label"><b>Adresa:</b></label>
-        <div class=" input-container form-group col-sm-10 ">
-          <input type="text" class="form-control"  id = "address" name ="address" #address = "ngModel" [(ngModel)]="user.address" required>
-          <div [hidden]="address.valid || address.pristine" class="alert alert-danger" > Obavezno polje</div>
-        </div> 
-
-        <label for="userCity" class="col-sm-2 col-form-label"><b>Grad:</b></label>
-        <div class=" input-container form-group col-sm-10 ">
-          <input type="text" class="form-control"  id = "city" name ="city" #city = "ngModel" [(ngModel)]="user.city" required>
-          <div [hidden]="city.valid || city.pristine" class="alert alert-danger" > Obavezno polje</div>
-        </div> 
-
-        <label for="userState" class="col-sm-2 col-form-label"><b>Drzava:</b></label>
-        <div class=" input-container form-group col-sm-10 ">
-          <input type="text" class="form-control"  id = "state" name ="state" #state = "ngModel" [(ngModel)]="user.state" required>
-          <div [hidden]="state.valid || state.pristine" class="alert alert-danger" > Obavezno polje</div>
-        </div> 
-
-        <label for="userPhone" class="col-sm-2 col-form-label"><b>Broj telefona:</b></label>
-        <div class=" input-container form-group col-sm-10 ">
-          <input type="text" class="form-control"  id = "phone" name ="phone" #phone = "ngModel" [(ngModel)]="user.phoneNum" required>
-          <div [hidden]="phone.valid || phone.pristine" class="alert alert-danger" > Obavezno polje</div>
-        </div> 
-
-    </div>
-    <button class="btn btn-dark btn-block " style="margin-top: 50px;"  [disabled]="!detailsUserForm.form.valid || ((newPass || repeatPass) && !isSame)" name="updateUser" (click)= "updateUser()" type="submit"  >Submit</button>
+<form class="admin-dialog" #form="ngForm" (ngSubmit)="form.valid && updateUser()">
+  <header class="admin-dialog__header"><span class="admin-dialog__icon" aria-hidden="true">✎</span><h2>Izmena korisnika</h2><button type="button" class="admin-dialog__close" aria-label="Zatvori" (click)="ref.close()">×</button></header>
+  <div class="admin-dialog__body">
+    <section class="admin-dialog__section"><h3>Lični podaci</h3><div class="admin-dialog__grid">
+      <label class="admin-dialog__field">Ime<input name="name" [(ngModel)]="user.name" #name="ngModel" required><span class="admin-dialog__error" *ngIf="name.invalid && name.touched">Ime je obavezno.</span></label>
+      <label class="admin-dialog__field">Prezime<input name="lastname" [(ngModel)]="user.lastname" #lastname="ngModel" required><span class="admin-dialog__error" *ngIf="lastname.invalid && lastname.touched">Prezime je obavezno.</span></label>
+      <label class="admin-dialog__field">E-mail<input type="email" name="username" [(ngModel)]="user.username" #username="ngModel" required readonly><span class="admin-dialog__error" *ngIf="username.invalid && username.touched">E-mail je obavezan.</span></label>
+      <label class="admin-dialog__field">Broj telefona<input type="tel" name="phone" [(ngModel)]="user.phoneNum" #phone="ngModel" required><span class="admin-dialog__error" *ngIf="phone.invalid && phone.touched">Broj telefona je obavezan.</span></label>
+      <label class="admin-dialog__field">Adresa<input name="address" [(ngModel)]="user.address" #address="ngModel" required><span class="admin-dialog__error" *ngIf="address.invalid && address.touched">Adresa je obavezna.</span></label>
+      <label class="admin-dialog__field">Grad<input name="city" [(ngModel)]="user.city" #city="ngModel" required><span class="admin-dialog__error" *ngIf="city.invalid && city.touched">Grad je obavezan.</span></label>
+      <label class="admin-dialog__field">Država<input name="state" [(ngModel)]="user.state" #state="ngModel" required><span class="admin-dialog__error" *ngIf="state.invalid && state.touched">Država je obavezna.</span></label>
+    </div></section>
+    <section class="admin-dialog__section"><h3>Podaci za pristup</h3>
+      <p class="admin-dialog__hint">Postojeća lozinka se neće promeniti ako polja ostanu prazna.</p>
+      <div class="admin-dialog__grid">
+        <label class="admin-dialog__field">Lozinka<input type="password" name="password" [(ngModel)]="newPass" (ngModelChange)="comparePass()" autocomplete="new-password" ></label>
+        <label class="admin-dialog__field">Potvrda lozinke<input type="password" name="repeatPass" [(ngModel)]="repeatPass" (ngModelChange)="comparePass()" autocomplete="new-password" ><span class="admin-dialog__error" *ngIf="(repeatPass || newPass) && !isSame">Lozinke moraju biti iste.</span></label>
+      </div>
+    </section>
+    <p class="admin-dialog__error" *ngIf="errorText" role="alert">{{ errorText }}</p>
+  </div>
+  <footer class="admin-dialog__footer"><button type="button" class="admin-dialog__button admin-dialog__button--secondary" (click)="ref.close()">Odustani</button><button type="submit" class="admin-dialog__button" [disabled]="form.invalid || saving || ((newPass || repeatPass) && !isSame)">Sačuvaj</button></footer>
 </form>
+

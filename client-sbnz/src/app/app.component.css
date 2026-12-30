@@ -59,6 +59,9 @@
 .harmonia-links a:focus-visible,
 .harmonia-links a.is-active { color: var(--harmonia-burgundy); border-bottom-color: var(--harmonia-gold); }
 
+.harmonia-admin .harmonia-links a:focus { outline: none; }
+.harmonia-admin .harmonia-links a:focus-visible { outline: 2px solid var(--harmonia-gold); outline-offset: 3px; border-bottom-color: var(--harmonia-gold); }
+
 .harmonia-logout { flex-shrink: 0; background: transparent; color: var(--harmonia-burgundy); }
 
 @media (max-width: 900px) {

@@ -1,31 +1,23 @@
-import { SpiceService } from 'src/app/services/spice.service';
-import { Component, Inject, OnInit } from '@angular/core';
-import { Spice } from 'src/app/model/spice';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { SpiceComponent } from '../spice/spice.component';
+import { Component } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
+import { SpiceService } from '../../services/spice.service';
+import { EntityFormState } from '../entity-form-state';
 
-@Component({
-  selector: 'app-add-spice',
-  templateUrl: './add-spice.component.html',
-  styleUrls: ['./add-spice.component.css']
-})
-export class AddSpiceComponent implements OnInit {
-
-  newSpice: Spice = {
-    name: '',
-    nationalCuisine: "ITALIJANSKA"
+@Component({ selector: 'app-add-spice', templateUrl: '../entity-form.html' })
+export class AddSpiceComponent extends EntityFormState {
+  constructor(public ref: MatDialogRef<AddSpiceComponent>, private service: SpiceService) {
+    super();
+    this.title = 'Dodavanje začina';
+    this.isMeat = false;
+    this.entity = { name: '', nationalCuisine: 'ITALIJANSKA' };
   }
-  constructor(@Inject(MAT_DIALOG_DATA) private data: any,  private ref: MatDialogRef<SpiceComponent>,
-              private spiceService: SpiceService) { }
-
-  ngOnInit(): void {
+  save(): void {
+    if (this.saving || (this.isMeat && !this.entity.intensity)) { return; }
+    this.saving = true; this.errorText = '';
+    this.service.addSpice(this.entity).subscribe({
+      next: () => this.ref.close(true),
+      error: () => { this.saving = false; this.errorText = 'Čuvanje nije uspelo. Pokušajte ponovo.'; }
+    });
   }
-
-  addSpice(){
-    
-    this.spiceService.addSpice(this.newSpice).subscribe();
-    this.ref.close(this.newSpice);
-
-  }
-
 }
+

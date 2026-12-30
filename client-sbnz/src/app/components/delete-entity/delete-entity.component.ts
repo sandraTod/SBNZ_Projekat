@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
+import { Component, Inject, OnInit } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-delete-entity',
@@ -9,7 +9,7 @@ import { MatDialogRef } from '@angular/material/dialog';
 export class DeleteEntityComponent implements OnInit {
   isDelete: boolean = false;
 
-  constructor( private ref: MatDialogRef<DeleteEntityComponent>) { }
+  constructor(public ref: MatDialogRef<DeleteEntityComponent>, @Inject(MAT_DIALOG_DATA) public data: { title: string; name: string }) { }
 
   ngOnInit(): void {
   }

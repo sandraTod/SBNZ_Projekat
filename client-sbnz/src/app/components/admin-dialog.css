@@ -1,0 +1,36 @@
+.admin-dialog-panel .mat-dialog-container { padding: 0; overflow: hidden; border: 1px solid #e1d6c6; border-radius: 5px; background: #fffdf9; box-shadow: 0 10px 30px rgba(72, 28, 38, .12); }
+.admin-dialog { display: flex; flex-direction: column; max-height: 90vh; color: #292524; font-family: var(--harmonia-font-body); }
+.admin-dialog__header, .admin-dialog__footer { flex: 0 0 auto; display: flex; align-items: center; gap: .8rem; padding: 1.1rem 1.5rem; background: #fffdf9; }
+.admin-dialog__header { border-bottom: 1px solid #ece5dc; }
+.admin-dialog__header h2 { flex: 1; color: #481c26; font: 500 2rem/1 var(--harmonia-font-display); margin: 0; }
+.admin-dialog__icon { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; color: #a68753; font-size: 1.6rem; }
+.admin-dialog__icon svg { width: 21px; height: 21px; }
+.admin-dialog__icon--delete { color: #722f37; background: #f5e9e8; border-radius: 50%; }
+.admin-dialog__close { border: 0; background: transparent; color: #722f37; font-size: 1.8rem; line-height: 1; padding: 0 .2rem; cursor: pointer; }
+.admin-dialog__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 1.3rem 1.5rem; }
+.admin-dialog__footer { justify-content: flex-end; border-top: 1px solid #ece5dc; }
+.admin-dialog__button { min-height: 39px; padding: .6rem 1.1rem; border: 1px solid #722f37; border-radius: 2px; background: #722f37; color: white; font: 500 .76rem var(--harmonia-font-body); cursor: pointer; }
+.admin-dialog__button:hover:not(:disabled) { background: #481c26; }
+.admin-dialog__button:disabled { opacity: .45; cursor: not-allowed; }
+.admin-dialog__button--secondary { background: transparent; border-color: #d8c9ae; color: #722f37; }
+.admin-dialog__button--secondary:hover:not(:disabled) { background: #f7f2e9; }
+.admin-dialog__section + .admin-dialog__section { margin-top: 1.25rem; }
+.admin-dialog__section h3 { color: #481c26; font: 500 1.45rem var(--harmonia-font-display); margin: 0 0 .75rem; }
+.admin-dialog__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem 1rem; }
+.admin-dialog__field { display: flex; flex-direction: column; gap: .3rem; min-width: 0; color: #574d48; font-size: .8rem; }
+.admin-dialog__field--full { grid-column: 1 / -1; }
+.admin-dialog__field input, .admin-dialog__field select, .admin-dialog__select { width: 100%; min-width: 0; height: 40px; border: 1px solid #ded3c4; border-radius: 2px; background: #f9f5ee; padding: .5rem .65rem; color: #292524; font: .85rem var(--harmonia-font-body); }
+.admin-dialog__field input:focus-visible, .admin-dialog__field select:focus-visible, .admin-dialog__select:focus-visible, .admin-dialog button:focus-visible { outline: 2px solid #b69a65; outline-offset: 2px; }
+.admin-dialog__error { color: #9b3036; font-size: .75rem; margin: .4rem 0 0; }
+.admin-dialog__hint { color: #746d66; font-size: .75rem; margin: 0 0 .8rem; line-height: 1.5; }
+.admin-ingredient { background: #f8f3ea; border: 1px solid #e9e0d3; padding: .8rem; margin-top: .65rem; }
+.admin-ingredient__title { color: #481c26; font-weight: 500; font-size: .85rem; margin-bottom: .55rem; }
+.admin-ingredient__title svg { width: 18px; height: 18px; color: #b69a65; vertical-align: middle; margin-right: .4rem; }
+.admin-ingredient__title span { color: #856d4b; font-size: .75rem; }
+.admin-ingredient__controls { display: flex; gap: .5rem; }
+.admin-ingredient__controls .admin-dialog__button { white-space: nowrap; }
+.admin-ingredient__chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.admin-ingredient__chip { display: inline-flex; align-items: center; gap: .35rem; background: #fffdf9; border: 1px solid #e1d6c6; padding: .25rem .45rem; font-size: .78rem; }
+.admin-ingredient__chip button { border: 0; background: none; color: #722f37; font-size: 1rem; line-height: 1; padding: 0; cursor: pointer; }
+.admin-dialog__delete-text { line-height: 1.6; margin: 0 0 .6rem; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .admin-dialog__grid { grid-template-columns: minmax(0, 1fr); } .admin-dialog__header, .admin-dialog__footer { padding: 1rem; } .admin-dialog__body { padding: 1rem; } }

@@ -1,71 +1,45 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { Sauce } from 'src/app/model/sauce';
-import { SauceService } from 'src/app/services/sauce.service';
+import { Sauce } from '../../model/sauce';
+import { SauceService } from '../../services/sauce.service';
 import { AddSauceComponent } from '../add-sauce/add-sauce.component';
-import { DeleteEntityComponent } from '../delete-entity/delete-entity.component';
 import { SauceDetailsComponent } from '../sauce-details/sauce-details.component';
+import { DeleteEntityComponent } from '../delete-entity/delete-entity.component';
 
-@Component({
-  selector: 'app-sauce',
-  templateUrl: './sauce.component.html',
-  styleUrls: ['./sauce.component.css']
-})
+@Component({ selector: 'app-sauce', templateUrl: './sauce.component.html', styleUrls: ['./sauce.component.css'] })
 export class SauceComponent implements OnInit {
-
   listOfSauces!: Sauce[];
+  deleteError = '';
 
-  constructor(private dialog: MatDialog ,private sauceService: SauceService) { }
+  constructor(private sauceService: SauceService, private dialog: MatDialog) {}
+  ngOnInit(): void { this.refresh(); }
 
-  ngOnInit(): void {
-    this.sauceService.getAllSauces().subscribe(data => {this.listOfSauces = data});
+  private refresh(): void { this.sauceService.getAllSauces().subscribe(data => { this.listOfSauces = data; }); }
+
+  addSauce(): void {
+    this.dialog.open(AddSauceComponent, {
+      width: '500px', maxWidth: '94vw', maxHeight: '90vh', panelClass: 'admin-dialog-panel'
+    }).afterClosed().subscribe(saved => { if (saved) { this.refresh(); } });
   }
 
-  deletePopup(id: any){
-
-    var deletePopup = this.dialog.open(DeleteEntityComponent,{
-      width: '28%',
-      height: '180px',
-
-    });
-    deletePopup.afterClosed().subscribe(item =>{ 
-      if(item == true){
-        this.sauceService.deleteSauce(id).subscribe();
-
-        const index = this.listOfSauces.findIndex(i => i.id == id);
-        this.listOfSauces.splice(index, 1);
-      }
-
-    });
+  sauceDetails(item: Sauce): void {
+    this.dialog.open(SauceDetailsComponent, {
+      width: '500px', maxWidth: '94vw', maxHeight: '90vh', panelClass: 'admin-dialog-panel', data: { sauce: item }
+    }).afterClosed().subscribe(saved => { if (saved) { this.refresh(); } });
   }
 
-  addSauce(){
-    var popup = this.dialog.open(AddSauceComponent,{
-
-      width: '40%',
-      height: '325px',
-
+  deletePopup(id: any, name: string): void {
+    this.deleteError = '';
+    this.dialog.open(DeleteEntityComponent, {
+      width: '460px', maxWidth: '94vw', maxHeight: '90vh', panelClass: 'admin-dialog-panel',
+      data: { title: 'Brisanje sosa', name: name || 'sos' }
+    }).afterClosed().subscribe(confirmed => {
+      if (!confirmed) { return; }
+      this.sauceService.deleteSauce(id).subscribe({
+        next: () => this.refresh(),
+        error: () => { this.deleteError = 'Brisanje nije uspelo. Proverite veze sa drugim podacima i pokušajte ponovo.'; }
+      });
     });
-    popup.afterClosed().subscribe(newSauce =>{
-    
-      this.sauceService.getAllSauces().subscribe(data => {this.listOfSauces = data});
-
-    });
-
   }
-
-  sauceDetails(sauce: Sauce){
-    var popup = this.dialog.open(SauceDetailsComponent,{
-
-      width: '40%',
-      height: '325px',
-      data: {
-        sauce: sauce
-      }
-
-    });
-
-  
-  }
-
 }
+

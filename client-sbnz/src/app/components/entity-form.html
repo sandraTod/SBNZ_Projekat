@@ -1,0 +1,9 @@
+<form class="admin-dialog" #form="ngForm" (ngSubmit)="form.valid && save()">
+  <header class="admin-dialog__header"><span class="admin-dialog__icon" aria-hidden="true">✎</span><h2>{{ title }}</h2><button type="button" class="admin-dialog__close" aria-label="Zatvori" (click)="ref.close()">×</button></header>
+  <div class="admin-dialog__body"><div class="admin-dialog__grid">
+    <label class="admin-dialog__field admin-dialog__field--full">Naziv<input name="name" [(ngModel)]="entity.name" #name="ngModel" required><span class="admin-dialog__error" *ngIf="name.invalid && name.touched">Naziv je obavezan.</span></label>
+    <label class="admin-dialog__field admin-dialog__field--full">Nacionalna kuhinja<select name="cuisine" [(ngModel)]="entity.nationalCuisine" required><option *ngFor="let cuisine of cuisines" [value]="cuisine">{{ cuisine | adminLabel }}</option></select></label>
+    <label class="admin-dialog__field admin-dialog__field--full" *ngIf="isMeat">Intenzitet mesa<select name="intensity" [(ngModel)]="entity.intensity" required><option [ngValue]="null">Izaberite intenzitet</option><option value="LOW">Nizak</option><option value="MEDIUM">Srednji</option><option value="HIGH">Visok</option></select></label>
+  </div><p class="admin-dialog__error" *ngIf="errorText" role="alert">{{ errorText }}</p></div>
+  <footer class="admin-dialog__footer"><button type="button" class="admin-dialog__button admin-dialog__button--secondary" (click)="ref.close()">Odustani</button><button type="submit" class="admin-dialog__button" [disabled]="form.invalid || saving">Sačuvaj</button></footer>
+</form>

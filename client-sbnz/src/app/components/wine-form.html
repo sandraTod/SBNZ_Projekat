@@ -1,0 +1,28 @@
+<form class="admin-dialog" #form="ngForm" (ngSubmit)="form.valid && save()">
+  <header class="admin-dialog__header"><span class="admin-dialog__icon" aria-hidden="true">{{ isEdit ? '✎' : '+' }}</span><h2>{{ isEdit ? 'Izmena vina' : 'Dodavanje vina' }}</h2><button type="button" class="admin-dialog__close" aria-label="Zatvori" (click)="ref.close()">×</button></header>
+  <div class="admin-dialog__body">
+    <section class="admin-dialog__section"><h3>Osnovni podaci</h3><div class="admin-dialog__grid">
+      <label class="admin-dialog__field admin-dialog__field--full">Naziv vina<input name="name" [(ngModel)]="wine.name" #name="ngModel" required><span class="admin-dialog__error" *ngIf="name.invalid && name.touched">Naziv je obavezan.</span></label>
+      <label class="admin-dialog__field">Godina<input type="number" name="year" [(ngModel)]="wine.year" required></label>
+      <label class="admin-dialog__field">Boja vina<select name="color" [(ngModel)]="wine.wineColor" required><option value="BELO">Belo</option><option value="CRVENO">Crveno</option></select></label>
+      <label class="admin-dialog__field">Slatkoća<select name="sugar" [(ngModel)]="wine.wineSugar" required><option value="SUVO">Suvo</option><option value="SLATKO">Slatko</option></select></label>
+      <label class="admin-dialog__field">Punoća vina<select name="body" [(ngModel)]="wine.wineBody" required><option [ngValue]="null">Izaberite punoću</option><option value="LIGHT">Lagano</option><option value="MEDIUM">Srednje puno</option><option value="FULL">Puno</option></select></label>
+    </div></section>
+    <section class="admin-dialog__section"><h3>Kompatibilni sastojci</h3>
+      <div class="admin-ingredient"><div class="admin-ingredient__title"><svg aria-hidden="true"><use href="assets/harmonia-ingredients.svg#meat"></use></svg>Meso <span>({{ wine.meatList.length }})</span></div>
+        <div class="admin-ingredient__controls"><select class="admin-dialog__select" name="selectedMeat" [(ngModel)]="selectedMeat" aria-label="Izaberite meso"><option [ngValue]="null">{{ notAddedMeats.length ? 'Izaberite meso' : 'Nema dostupnog mesa' }}</option><option *ngFor="let item of notAddedMeats" [ngValue]="item.id">{{ item.name }}</option></select><button type="button" class="admin-dialog__button admin-dialog__button--secondary" (click)="addMeat()" [disabled]="selectedMeat == null">+ Dodaj</button></div>
+        <div class="admin-ingredient__chips"><span class="admin-ingredient__chip" *ngFor="let item of wine.meatList; let i = index">{{ item.name }}<button type="button" [attr.aria-label]="'Ukloni ' + item.name" (click)="removeMeat(i)">×</button></span></div>
+      </div>
+      <div class="admin-ingredient"><div class="admin-ingredient__title"><svg aria-hidden="true"><use href="assets/harmonia-ingredients.svg#sauce"></use></svg>Sosovi <span>({{ wine.sauceList.length }})</span></div>
+        <div class="admin-ingredient__controls"><select class="admin-dialog__select" name="selectedSauce" [(ngModel)]="selectedSauce" aria-label="Izaberite sos"><option [ngValue]="null">{{ notAddedSauces.length ? 'Izaberite sos' : 'Nema dostupnih sosova' }}</option><option *ngFor="let item of notAddedSauces" [ngValue]="item.id">{{ item.name }}</option></select><button type="button" class="admin-dialog__button admin-dialog__button--secondary" (click)="addSauce()" [disabled]="selectedSauce == null">+ Dodaj</button></div>
+        <div class="admin-ingredient__chips"><span class="admin-ingredient__chip" *ngFor="let item of wine.sauceList; let i = index">{{ item.name }}<button type="button" [attr.aria-label]="'Ukloni ' + item.name" (click)="removeSauce(i)">×</button></span></div>
+      </div>
+      <div class="admin-ingredient"><div class="admin-ingredient__title"><svg aria-hidden="true"><use href="assets/harmonia-ingredients.svg#spice"></use></svg>Začini <span>({{ wine.spiceList.length }})</span></div>
+        <div class="admin-ingredient__controls"><select class="admin-dialog__select" name="selectedSpice" [(ngModel)]="selectedSpice" aria-label="Izaberite začin"><option [ngValue]="null">{{ notAddedSpices.length ? 'Izaberite začin' : 'Nema dostupnih začina' }}</option><option *ngFor="let item of notAddedSpices" [ngValue]="item.id">{{ item.name }}</option></select><button type="button" class="admin-dialog__button admin-dialog__button--secondary" (click)="addSpice()" [disabled]="selectedSpice == null">+ Dodaj</button></div>
+        <div class="admin-ingredient__chips"><span class="admin-ingredient__chip" *ngFor="let item of wine.spiceList; let i = index">{{ item.name }}<button type="button" [attr.aria-label]="'Ukloni ' + item.name" (click)="removeSpice(i)">×</button></span></div>
+      </div>
+    </section>
+    <p class="admin-dialog__error" *ngIf="errorText" role="alert">{{ errorText }}</p>
+  </div>
+  <footer class="admin-dialog__footer"><button type="button" class="admin-dialog__button admin-dialog__button--secondary" (click)="ref.close()">Odustani</button><button type="submit" class="admin-dialog__button" [disabled]="form.invalid || saving">Sačuvaj</button></footer>
+</form>

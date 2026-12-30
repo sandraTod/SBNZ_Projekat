@@ -36,11 +36,13 @@ import { FilterWinesComponent } from './components/filter-wines/filter-wines.com
 import { WineMoreDetailsComponent } from './components/wine-more-details/wine-more-details.component';
 import { RecipeModalComponent } from './components/recipe-modal/recipe-modal.component';
 import { HomeComponent } from './components/home/home.component';
+import { AdminLabelPipe } from './pipes/admin-label.pipe';
 import { WinePresentationModalComponent } from './components/wine-presentation-modal/wine-presentation-modal.component';
 
 @NgModule({
   declarations: [
     AppComponent,
+    AdminLabelPipe,
     LoginComponent,
     AdminPageComponent,
     WineComponent,

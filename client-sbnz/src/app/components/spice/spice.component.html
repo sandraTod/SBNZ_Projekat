@@ -1,15 +1,17 @@
-<div class="container p-0 m-0" >
-    <div class = "col d-flex align-items-center" style="margin-top: 30px;">   
-        <h3 class= "d-inline">Zacini:</h3>
-        <button class="btn btn-success btn-m d-inline " id="btn-add" (click) = "addSpice()">  Dodaj  </button>
-    </div>    
-    <table class="table table-dark table-hover vw-100 vh-50 mytable ">   
-        <tbody>
-        <tr *ngFor= "let s of listOfSpices">
-            <td>{{s.name}}</td>
-            <td class="text-end " ><button class="btn btn-warning btn-sm " (click) = "spiceDetails(s)" >Detalji</button></td>
-            <td><button class="btn btn-danger btn-sm" (click)=" deletePopup(s.id)">Obrisi</button></td>
-        </tr>
-        </tbody>
-    </table>  
-</div>
+<main class="admin-page">
+  <header class="admin-page__header">
+    <div><p class="admin-page__eyebrow">UPRAVLJANJE BAZOM ZNANJA</p><h1>Začini</h1><p class="admin-page__description">Pregled i upravljanje začinima.</p></div>
+    <button type="button" class="harmonia-button admin-page__add" (click)="addSpice()"><span aria-hidden="true">+</span> Dodaj začin</button>
+  </header>
+  <p *ngIf="deleteError" class="admin-dialog__error" role="alert">{{ deleteError }}</p>
+  <section class="admin-list" aria-labelledby="admin-spice-list">
+    <div class="admin-list__heading"><h2 id="admin-spice-list">Začini</h2><span class="admin-list__count">{{ listOfSpices?.length ?? '—' }}</span></div>
+    <div class="admin-list__scroll"><table class="admin-table">
+      <thead><tr><th scope="col">Naziv</th><th scope="col">Kuhinja</th><th scope="col">Akcije</th></tr></thead>
+      <tbody><tr *ngFor="let spice of listOfSpices">
+        <td class="admin-table__name">{{ spice.name }}</td><td>{{ spice.nationalCuisine | adminLabel }}</td>
+        <td><div class="admin-table__actions"><button type="button" class="admin-action" title="Detalji" [attr.aria-label]="'Detalji: ' + spice.name" (click)="spiceDetails(spice)"><svg aria-hidden="true"><use href="assets/harmonia-admin-actions.svg#view"></use></svg></button><button type="button" class="admin-action" title="Obriši" [attr.aria-label]="'Obriši: ' + spice.name" (click)="deletePopup(spice.id, spice.name)"><svg aria-hidden="true"><use href="assets/harmonia-admin-actions.svg#delete"></use></svg></button></div></td>
+      </tr></tbody>
+    </table></div>
+  </section>
+</main>

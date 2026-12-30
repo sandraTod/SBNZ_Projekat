@@ -1,15 +1,20 @@
-<div [class.harmonia-user]="getRole() !== 'SYSTEM_ADMIN' && !isLoginPage()">
+<div [class.harmonia-user]="getRole() !== 'SYSTEM_ADMIN' && !isLoginPage()" [class.harmonia-admin]="getRole() === 'SYSTEM_ADMIN'">
 
-  <nav class="navbar  navbar-expand-sm navbar-dark bg-dark " *ngIf ="getRole() == 'SYSTEM_ADMIN'" style="height: 50px;" >
-      <ul class="navbar-nav">
-        <li class="nav-item"><a class=" nav-link" href="#" style=" margin-left: 50px; ;color: white; font-size: small;" [routerLink]="['/wines']" routerLinkActive="router-link-active" >Vina</a> </li> 
-        <li class="nav-item"><a class=" nav-link " href="#" style=" color: white;font-size: small;" [routerLink]="['/meats']" routerLinkActive="router-link-active" >Mesa </a></li>
-        <li class="nav-item"><a class=" nav-link " href="#" style=" color: white;font-size: small;" [routerLink]="['/sauces']" routerLinkActive="router-link-active" >Sosevi </a></li>
-        <li class="nav-item"><a class=" nav-link " href="#" style=" color: white;font-size: small;" [routerLink]="['/spices']" routerLinkActive="router-link-active" > Zacini </a></li>
-        <li class="nav-item"><a class=" nav-link " href="#" style=" color: white;font-size: small;" [routerLink]="['/users']" routerLinkActive="router-link-active" > Korisnici </a></li>
-        <li calss = "nav-item"> <a class="nav-link " href="#" style=" color: white;font-size: small ; margin-left: 800px;" (click)="logout()">LOGOUT</a> </li>
-      </ul>
-       
+  <nav class="harmonia-nav" *ngIf="getRole() === 'SYSTEM_ADMIN'" aria-label="Administratorska navigacija">
+    <a class="harmonia-brand" [routerLink]="['/adminPage']" aria-label="Harmonia, administracija">
+      <svg class="harmonia-brand-icon" viewBox="0 0 32 44" fill="none" aria-hidden="true">
+        <path d="M8 3h16l-1.5 12c-.5 4.4-3 7-6.5 7s-6-2.6-6.5-7L8 3ZM10 13h12M16 22v15M10 40h12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="harmonia-brand-text"><span class="harmonia-brand-name">HARMONIA</span><span class="harmonia-brand-subtitle">ADMINISTRACIJA</span></span>
+    </a>
+    <ul class="harmonia-links">
+      <li><a [routerLink]="['/wines']" [class.is-active]="isAdminWinePage()">Vina</a></li>
+      <li><a [routerLink]="['/meats']" routerLinkActive="is-active">Meso</a></li>
+      <li><a [routerLink]="['/sauces']" routerLinkActive="is-active">Sosovi</a></li>
+      <li><a [routerLink]="['/spices']" routerLinkActive="is-active">Začini</a></li>
+      <li><a [routerLink]="['/users']" routerLinkActive="is-active">Korisnici</a></li>
+    </ul>
+    <button type="button" class="harmonia-button harmonia-logout" (click)="logout()">Odjava</button>
   </nav>
 
   <nav class="harmonia-nav" *ngIf="getRole() !== 'SYSTEM_ADMIN'" aria-label="Korisnička navigacija">

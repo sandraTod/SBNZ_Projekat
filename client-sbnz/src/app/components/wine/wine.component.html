@@ -1,19 +1,19 @@
-
-<div class="container p-0 m-0" >
-    <div class = "col d-flex align-items-center" style="margin-top: 30px;">   
-        <h3 class= "d-inline">Vina:</h3>
-        <button class="btn btn-success btn-m d-inline " id="btn-add" (click) = "addWine()">  Dodaj  </button>
-    </div>    
-    <table class="table table-dark table-hover vw-100 vh-50 mytable ">   
-        <tbody>
-        <tr *ngFor= "let w of listOfWines">
-            <td>{{w.name}}</td>
-            <td>{{w.year}}</td>
-            <td >{{w.wineColor}}</td>
-            <td>{{w.wineSugar}}</td>
-            <td class="text-end " ><button class="btn btn-warning btn-sm " (click) = "wineDetails(w)" >Detalji</button></td>
-            <td><button class="btn btn-danger btn-sm" (click)=" deletePopup(w.id)">Obrisi</button></td>
-        </tr>
-        </tbody>
-    </table>  
-</div>
+<main class="admin-page">
+  <header class="admin-page__header">
+    <div><p class="admin-page__eyebrow">UPRAVLJANJE BAZOM ZNANJA</p><h1>Vinska kolekcija</h1><p class="admin-page__description">Pregled i upravljanje vinima u sistemu.</p></div>
+    <button type="button" class="harmonia-button admin-page__add" (click)="addWine()"><span aria-hidden="true">+</span> Dodaj vino</button>
+  </header>
+  <p *ngIf="deleteError" class="admin-dialog__error" role="alert">{{ deleteError }}</p>
+  <section class="admin-list" aria-labelledby="admin-wine-list">
+    <div class="admin-list__heading"><h2 id="admin-wine-list">Vina</h2><span class="admin-list__count">{{ listOfWines?.length ?? '—' }}</span></div>
+    <div class="admin-list__scroll"><table class="admin-table admin-table--wide">
+      <thead><tr><th scope="col">Naziv</th><th scope="col">Godina</th><th scope="col">Boja</th><th scope="col">Slatkoća</th><th scope="col">Punoća</th><th scope="col">Akcije</th></tr></thead>
+      <tbody><tr *ngFor="let wine of listOfWines">
+        <td class="admin-table__name">{{ wine.name }}</td><td>{{ wine.year }}</td>
+        <td><span *ngIf="wine.wineColor === 'CRVENO' || wine.wineColor === 'BELO'" class="admin-color" [class.admin-color--red]="wine.wineColor === 'CRVENO'" aria-hidden="true"></span>{{ wine.wineColor | adminLabel }}</td>
+        <td>{{ wine.wineSugar | adminLabel }}</td><td>{{ wine.wineBody | adminLabel:'body' }}</td>
+        <td><div class="admin-table__actions"><button type="button" class="admin-action" title="Detalji" [attr.aria-label]="'Detalji: ' + wine.name" (click)="wineDetails(wine)"><svg aria-hidden="true"><use href="assets/harmonia-admin-actions.svg#view"></use></svg></button><button type="button" class="admin-action" title="Obriši" [attr.aria-label]="'Obriši: ' + wine.name" (click)="deletePopup(wine.id, wine.name)"><svg aria-hidden="true"><use href="assets/harmonia-admin-actions.svg#delete"></use></svg></button></div></td>
+      </tr></tbody>
+    </table></div>
+  </section>
+</main>

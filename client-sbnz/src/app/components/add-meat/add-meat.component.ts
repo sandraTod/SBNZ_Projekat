@@ -1,33 +1,23 @@
-import { MeatService } from 'src/app/services/meat.service';
-import { MeatComponent } from './../meat/meat.component';
-import { Component, Inject, OnInit } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Meat } from 'src/app/model/meat';
+import { Component } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
+import { MeatService } from '../../services/meat.service';
+import { EntityFormState } from '../entity-form-state';
 
-@Component({
-  selector: 'app-add-meat',
-  templateUrl: './add-meat.component.html',
-  styleUrls: ['./add-meat.component.css']
-})
-export class AddMeatComponent implements OnInit {
-
-  newMeat: Meat = {
-
-      name: '',
-      nationalCuisine: "ITALIJANSKA"
-
+@Component({ selector: 'app-add-meat', templateUrl: '../entity-form.html' })
+export class AddMeatComponent extends EntityFormState {
+  constructor(public ref: MatDialogRef<AddMeatComponent>, private service: MeatService) {
+    super();
+    this.title = 'Dodavanje mesa';
+    this.isMeat = true;
+    this.entity = { name: '', nationalCuisine: 'ITALIJANSKA', intensity: null };
   }
-
-  constructor(@Inject(MAT_DIALOG_DATA) private data: any,  private ref: MatDialogRef<MeatComponent>, private meatService: MeatService) { }
-
-  ngOnInit(): void {
+  save(): void {
+    if (this.saving || (this.isMeat && !this.entity.intensity)) { return; }
+    this.saving = true; this.errorText = '';
+    this.service.addMeat(this.entity).subscribe({
+      next: () => this.ref.close(true),
+      error: () => { this.saving = false; this.errorText = 'Čuvanje nije uspelo. Pokušajte ponovo.'; }
+    });
   }
-
-  addMeat(){
-    
-    this.meatService.addMeat(this.newMeat).subscribe();
-    this.ref.close(this.newMeat);
-
-  }
-
 }
+

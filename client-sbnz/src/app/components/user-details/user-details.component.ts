@@ -15,8 +15,10 @@ export class UserDetailsComponent implements OnInit {
   isSame: boolean = false;
   newPass = "";
   repeatPass = "";
+  saving = false;
+  errorText = '';
 
-  constructor(@Inject(MAT_DIALOG_DATA) private data: any,  private ref: MatDialogRef<UserComponent>,
+  constructor(@Inject(MAT_DIALOG_DATA) private data: any,  public ref: MatDialogRef<UserComponent>,
               private userService: UserService) { }
 
   ngOnInit(): void {
@@ -32,8 +34,9 @@ export class UserDetailsComponent implements OnInit {
   }
 
   updateUser(){
-    this.userService.updateUser(this.user).subscribe(data => {console.log(data)});
-    this.ref.close();
+    if (this.saving || ((this.newPass || this.repeatPass) && !this.isSame)) { return; }
+    this.saving = true; this.errorText = '';
+    this.userService.updateUser(this.user).subscribe({ next: () => this.ref.close(true), error: () => { this.saving = false; this.errorText = 'Čuvanje korisnika nije uspelo. Pokušajte ponovo.'; } });
   }
 
 }

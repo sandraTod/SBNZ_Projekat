@@ -25,6 +25,10 @@ export class AppComponent {
     return this.router.url.split('?')[0] === '/login';
   }
 
+  isAdminWinePage(): boolean {
+    return ['/adminPage', '/wines'].includes(this.router.url.split('?')[0]);
+  }
+
   logout(){
 
     localStorage.removeItem("loggedUser");

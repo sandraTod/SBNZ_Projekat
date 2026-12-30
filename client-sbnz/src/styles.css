@@ -4,6 +4,8 @@
 @import "./app/components/quiz-shared.css";
 @import "./app/components/wine-result.css";
 @import "./app/components/wine-ranking.css";
+@import "./app/components/admin-shared.css";
+@import "./app/components/admin-dialog.css";
 
 .recipe-presentation-dialog .mat-dialog-container { padding: 0; border: 1px solid #d8c9ae; border-radius: 0; background: #f3ede3; }
 

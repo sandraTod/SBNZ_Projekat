@@ -1,6 +1,5 @@
-<h4><b>Da li ste sigurni da zelite da izbrisete?</b></h4>
-
-<div style="margin-left:150px;">
-    <button class = "btn btn-danger btn-m" (click)="deleteEntity()"> Izbrisi </button>
-    <button style="margin-left: 5% ;" class = "btn btn-success btn-m" (click) = "closePopup()"> Zatvori</button>
+<div class="admin-dialog">
+  <header class="admin-dialog__header"><span class="admin-dialog__icon admin-dialog__icon--delete"><svg aria-hidden="true"><use href="assets/harmonia-admin-actions.svg#delete"></use></svg></span><h2>{{ data?.title || 'Potvrda brisanja' }}</h2><button type="button" class="admin-dialog__close" aria-label="Zatvori" (click)="closePopup()">×</button></header>
+  <div class="admin-dialog__body"><p class="admin-dialog__delete-text">Da li ste sigurni da želite da obrišete <strong>{{ data?.name }}</strong>?</p><p class="admin-dialog__hint">Ova radnja se ne može poništiti.</p></div>
+  <footer class="admin-dialog__footer"><button type="button" class="admin-dialog__button admin-dialog__button--secondary" (click)="closePopup()">Odustani</button><button type="button" class="admin-dialog__button" (click)="deleteEntity()">Obriši</button></footer>
 </div>

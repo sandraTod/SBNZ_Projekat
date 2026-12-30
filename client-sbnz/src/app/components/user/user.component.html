@@ -1,17 +1,17 @@
-<div class="container p-0 m-0" >
-    <div class = "col d-flex align-items-center" style="margin-top: 30px;">   
-        <h3 class= "d-inline">Korisnici:</h3>
-        <button class="btn btn-success btn-m d-inline " id="btn-add" (click) = "addUser()">  Dodaj  </button>
-    </div>    
-    <table class="table table-dark table-hover vw-100 vh-50 mytable ">   
-        <tbody>
-        <tr *ngFor= "let u of listOfUsers">
-            <td>{{u.name}}</td>
-            <td>{{u.lastname}}</td>
-            <td>{{u.username}}</td>
-            <td class="text-end " ><button class="btn btn-warning btn-sm " (click) = "userDetails(u)" >Detalji</button></td>
-            <td><button class="btn btn-danger btn-sm" (click)=" deletePopup(u.id)">Obrisi</button></td>
-        </tr>
-        </tbody>
-    </table>  
-</div>
+<main class="admin-page">
+  <header class="admin-page__header">
+    <div><p class="admin-page__eyebrow">UPRAVLJANJE NALOZIMA</p><h1>Korisnici</h1><p class="admin-page__description">Pregled i upravljanje korisničkim nalozima.</p></div>
+    <button type="button" class="harmonia-button admin-page__add" (click)="addUser()"><span aria-hidden="true">+</span> Dodaj korisnika</button>
+  </header>
+  <p *ngIf="deleteError" class="admin-dialog__error" role="alert">{{ deleteError }}</p>
+  <section class="admin-list" aria-labelledby="admin-user-list">
+    <div class="admin-list__heading"><h2 id="admin-user-list">Korisnici</h2><span class="admin-list__count">{{ listOfUsers?.length ?? '—' }}</span></div>
+    <div class="admin-list__scroll"><table class="admin-table admin-table--wide">
+      <thead><tr><th scope="col">Ime</th><th scope="col">Prezime</th><th scope="col">E-mail</th><th scope="col">Uloga</th><th scope="col">Akcije</th></tr></thead>
+      <tbody><tr *ngFor="let user of listOfUsers">
+        <td class="admin-table__name">{{ user.name }}</td><td>{{ user.lastname }}</td><td>{{ user.username }}</td><td>{{ user.role | adminLabel }}</td>
+        <td><div class="admin-table__actions"><button type="button" class="admin-action" title="Detalji" [attr.aria-label]="'Detalji: ' + user.name + ' ' + user.lastname" (click)="userDetails(user)"><svg aria-hidden="true"><use href="assets/harmonia-admin-actions.svg#view"></use></svg></button><button type="button" class="admin-action" title="Obriši" [attr.aria-label]="'Obriši: ' + user.name + ' ' + user.lastname" (click)="deletePopup(user.id, user.name + ' ' + user.lastname)"><svg aria-hidden="true"><use href="assets/harmonia-admin-actions.svg#delete"></use></svg></button></div></td>
+      </tr></tbody>
+    </table></div>
+  </section>
+</main>
